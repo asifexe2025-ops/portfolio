@@ -23,11 +23,14 @@ const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
   navLinks.classList.toggle('open');
-  menuButton.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  const isOpen = navLinks.classList.contains('open');
+  menuButton.textContent = isOpen ? '✕' : '☰';
+  menuButton.setAttribute('aria-expanded', String(isOpen));
 });
 navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   navLinks.classList.remove('open');
   menuButton.textContent = '☰';
+  menuButton.setAttribute('aria-expanded', 'false');
 }));
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -68,7 +71,9 @@ contactForm.addEventListener('submit', async event => {
     from_email: formData.get('email'),
     subject: formData.get('subject'),
     message: formData.get('message'),
-    to_name: 'Asif'
+    to_name: 'Asif',
+    to_email: 'asifbr2000@gmail.com',
+    reply_to: formData.get('email')
   };
 
   try {
@@ -79,10 +84,292 @@ contactForm.addEventListener('submit', async event => {
     formStatus.style.color = '#4ade80';
     contactForm.reset();
   } catch (error) {
-    formStatus.textContent = 'Unable to send. Please email me directly.';
+    console.error('Contact form could not send automatically:', error);
+    const mailSubject = encodeURIComponent(payload.subject);
+    const mailBody = encodeURIComponent(
+      `Name: ${payload.from_name}\nEmail: ${payload.from_email}\n\n${payload.message}`
+    );
+    const mailto = `mailto:asifbr2000@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
+    formStatus.textContent = 'Automatic sending failed. ';
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = mailto;
+    fallbackLink.textContent = 'Open your email app to send this message.';
+    formStatus.appendChild(fallbackLink);
     formStatus.style.color = '#fb7185';
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = 'Send Message ✉';
   }
 });
+
+const skillGraph = document.getElementById('skillGraph');
+if (skillGraph) {
+  const context = skillGraph.getContext('2d');
+  if (context) {
+    const labels = [
+      'Manual QA', 'Selenium', 'TestNG', 'API Testing', 'SQL', 'Java',
+      'Functional', 'Agile', 'SDLC / STLC', 'Regression', 'UAT', 'Performance'
+    ];
+    const nodes = labels.map((label, index) => {
+      const y = 1 - (2 * (index + 0.5)) / labels.length;
+      const radius = Math.sqrt(1 - y * y);
+      const angle = Math.PI * (3 - Math.sqrt(5)) * index;
+      return { label, x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius };
+    });
+    const edges = [];
+    nodes.forEach((node, index) => {
+      nodes.slice(index + 1).forEach((other, offset) => {
+        const similarity = node.x * other.x + node.y * other.y + node.z * other.z;
+        if (similarity > 0.28) edges.push([index, index + offset + 1]);
+      });
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+    let rotation = 0;
+    let tiltRotation = 0.32;
+    let lastFrameTime = 0;
+    let animationFrame = null;
+    let isVisible = false;
+    let isDragging = false;
+    let pointerMoved = false;
+    let activePointerId = null;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let selectedNodeIndex = -1;
+    let hoveredNodeIndex = -1;
+    let projectedNodes = [];
+    const skillGraphStatus = document.getElementById('skillGraphStatus');
+    const skillButtons = document.querySelectorAll('.skills-graph-index [data-skill-index]');
+    const defaultGraphStatus = 'Drag the graph to rotate it, or select a skill node.';
+
+    const resizeSkillGraph = () => {
+      const bounds = skillGraph.getBoundingClientRect();
+      width = bounds.width;
+      height = bounds.height;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      skillGraph.width = Math.round(width * pixelRatio);
+      skillGraph.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      drawSkillGraph();
+    };
+
+    const drawSkillGraph = () => {
+      if (!width || !height) return;
+      context.clearRect(0, 0, width, height);
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = Math.min(width * 0.36, height * 0.4, 220);
+      const spin = rotation;
+      projectedNodes = nodes.map((node, index) => {
+        const x = node.x * Math.cos(spin) - node.z * Math.sin(spin);
+        const z = node.x * Math.sin(spin) + node.z * Math.cos(spin);
+        const y = node.y * Math.cos(tiltRotation) - z * Math.sin(tiltRotation);
+        const depth = node.y * Math.sin(tiltRotation) + z * Math.cos(tiltRotation);
+        const perspective = (radius * 2.2) / (3.1 - depth);
+        return {
+          x: centerX + x * perspective,
+          y: centerY + y * perspective,
+          depth,
+          index,
+          label: node.label
+        };
+      });
+
+      context.save();
+      context.strokeStyle = 'rgba(193, 250, 99, 0.12)';
+      context.lineWidth = 1;
+      context.beginPath();
+      context.ellipse(centerX, centerY, radius * 1.02, radius * 0.42, 0, 0, Math.PI * 2);
+      context.stroke();
+      context.beginPath();
+      context.ellipse(centerX, centerY, radius * 0.48, radius * 1.02, -0.5, 0, Math.PI * 2);
+      context.stroke();
+
+      edges.forEach(([start, end]) => {
+        const first = projectedNodes[start];
+        const second = projectedNodes[end];
+        const depth = (first.depth + second.depth) / 2;
+        context.beginPath();
+        context.moveTo(first.x, first.y);
+        context.lineTo(second.x, second.y);
+        context.strokeStyle = `rgba(132, 217, 179, ${0.08 + ((depth + 1) / 2) * 0.3})`;
+        context.stroke();
+      });
+
+      projectedNodes
+        .slice()
+        .sort((first, second) => first.depth - second.depth)
+        .forEach(point => {
+          const isFront = point.depth > 0.05;
+          const isActive = point.index === selectedNodeIndex || point.index === hoveredNodeIndex;
+          context.beginPath();
+          context.arc(point.x, point.y, isActive ? 5 : isFront ? 3.2 : 2.3, 0, Math.PI * 2);
+          context.fillStyle = isActive || isFront ? '#c1fa63' : '#84d9b3';
+          context.shadowColor = isActive || isFront ? '#c1fa63' : '#84d9b3';
+          context.shadowBlur = isActive ? 20 : isFront ? 12 : 4;
+          context.fill();
+          context.shadowBlur = 0;
+          if (isActive) {
+            context.beginPath();
+            context.arc(point.x, point.y, 10, 0, Math.PI * 2);
+            context.strokeStyle = 'rgba(193, 250, 99, 0.65)';
+            context.lineWidth = 1;
+            context.stroke();
+          }
+          context.fillStyle = isActive || isFront ? '#f4f4ed' : 'rgba(154, 171, 186, 0.55)';
+          context.font = '9px "JetBrains Mono", monospace';
+          context.textAlign = point.x > centerX ? 'left' : 'right';
+          context.textBaseline = 'middle';
+          context.fillText(point.label, point.x + (point.x > centerX ? 8 : -8), point.y);
+        });
+      context.restore();
+    };
+
+    const nearestSkillNode = event => {
+        const bounds = skillGraph.getBoundingClientRect();
+        const pointerX = event.clientX - bounds.left;
+        const pointerY = event.clientY - bounds.top;
+        let nearestIndex = -1;
+        let nearestDistance = 24;
+        projectedNodes.forEach(point => {
+          const distance = Math.hypot(point.x - pointerX, point.y - pointerY);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = point.index;
+          }
+        });
+        return nearestIndex;
+    };
+
+    const selectSkillNode = index => {
+        selectedNodeIndex = selectedNodeIndex === index ? -1 : index;
+        skillButtons.forEach(button => {
+          button.setAttribute('aria-pressed', String(Number(button.dataset.skillIndex) === selectedNodeIndex));
+        });
+        skillGraphStatus.textContent = selectedNodeIndex === -1
+          ? defaultGraphStatus
+          : `Selected skill: ${labels[selectedNodeIndex]}. Drag the graph to rotate it.`;
+        drawSkillGraph();
+    };
+
+    skillGraph.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        isDragging = true;
+        pointerMoved = false;
+        activePointerId = event.pointerId;
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+        skillGraph.setPointerCapture(event.pointerId);
+        skillGraph.classList.add('is-dragging');
+    });
+
+    skillGraph.addEventListener('pointermove', event => {
+        if (isDragging && event.pointerId === activePointerId) {
+          const deltaX = event.clientX - lastPointerX;
+          const deltaY = event.clientY - lastPointerY;
+          if (Math.abs(deltaX) + Math.abs(deltaY) > 2) pointerMoved = true;
+          rotation += deltaX * 0.008;
+          tiltRotation = Math.max(-1.1, Math.min(1.1, tiltRotation + deltaY * 0.006));
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+          drawSkillGraph();
+          return;
+        }
+
+        const nextHoveredIndex = nearestSkillNode(event);
+        if (nextHoveredIndex !== hoveredNodeIndex) {
+          hoveredNodeIndex = nextHoveredIndex;
+          skillGraph.style.cursor = hoveredNodeIndex === -1 ? 'grab' : 'pointer';
+          if (hoveredNodeIndex !== -1) {
+            skillGraphStatus.textContent = `Skill: ${labels[hoveredNodeIndex]}. Click to pin it.`;
+          } else {
+            skillGraphStatus.textContent = selectedNodeIndex === -1
+              ? defaultGraphStatus
+              : `Selected skill: ${labels[selectedNodeIndex]}. Drag the graph to rotate it.`;
+          }
+          drawSkillGraph();
+        }
+    });
+
+    const finishSkillGraphDrag = event => {
+        if (!isDragging || event.pointerId !== activePointerId) return;
+        const clickedNodeIndex = pointerMoved ? -1 : nearestSkillNode(event);
+        isDragging = false;
+        activePointerId = null;
+        skillGraph.classList.remove('is-dragging');
+        skillGraph.style.cursor = 'grab';
+        if (skillGraph.hasPointerCapture(event.pointerId)) {
+          skillGraph.releasePointerCapture(event.pointerId);
+        }
+        if (clickedNodeIndex !== -1) selectSkillNode(clickedNodeIndex);
+    };
+
+    skillGraph.addEventListener('pointerup', finishSkillGraphDrag);
+    skillGraph.addEventListener('pointercancel', event => {
+        if (isDragging && event.pointerId === activePointerId) {
+          isDragging = false;
+          activePointerId = null;
+          skillGraph.classList.remove('is-dragging');
+          skillGraph.style.cursor = 'grab';
+        }
+    });
+    skillGraph.addEventListener('pointerleave', () => {
+        if (!isDragging) {
+          hoveredNodeIndex = -1;
+          skillGraph.style.cursor = 'grab';
+          if (selectedNodeIndex === -1) skillGraphStatus.textContent = defaultGraphStatus;
+          drawSkillGraph();
+        }
+    });
+    skillButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.skillIndex);
+          if (Number.isInteger(index) && index >= 0 && index < labels.length) {
+            hoveredNodeIndex = -1;
+            selectSkillNode(index);
+          }
+        });
+    });
+
+    const animateSkillGraph = timestamp => {
+      if (!isVisible || reducedMotion) {
+        animationFrame = null;
+        return;
+      }
+        if (!isDragging && lastFrameTime) rotation += Math.min(timestamp - lastFrameTime, 50) * 0.00022;
+      lastFrameTime = timestamp;
+      drawSkillGraph();
+      animationFrame = window.requestAnimationFrame(animateSkillGraph);
+    };
+
+    const startSkillGraph = () => {
+      if (isVisible && !reducedMotion && animationFrame === null) {
+        lastFrameTime = 0;
+        animationFrame = window.requestAnimationFrame(animateSkillGraph);
+      }
+    };
+
+    const graphVisibilityObserver = new IntersectionObserver(entries => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) {
+        if (reducedMotion) drawSkillGraph();
+        else startSkillGraph();
+      } else if (animationFrame !== null) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeSkillGraph).observe(skillGraph);
+    } else {
+      window.addEventListener('resize', resizeSkillGraph);
+      resizeSkillGraph();
+    }
+    graphVisibilityObserver.observe(skillGraph);
+  }
+}
