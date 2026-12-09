@@ -383,31 +383,31 @@ a { color: inherit; text-decoration: none; }
 .tag { padding: 5px 9px; border: 1px solid #284258; border-radius: 4px; color: #c0d0d5; background: #102538; font: 11px var(--mono); }
 
 .skills-lab { margin: 0 0 50px; overflow: hidden; border: 1px solid var(--border); border-radius: 9px; background: linear-gradient(145deg, #0b1c2a, #081826); }
-.skills-lab-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 20px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font: 12px var(--mono); }
+.skills-lab-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 20px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font: 11px var(--mono); }
 .skills-lab-header b { color: var(--foreground); font-weight: 500; }
 .skills-graph-controls, .graph-zoom-controls { display: flex; align-items: center; gap: 8px; }
-.graph-live, .graph-control { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 7px; padding: 6px 9px; border: 1px solid #294358; border-radius: 4px; color: #becbd2; background: #0e2232; font: 11px var(--mono); cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.graph-live, .graph-control { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 7px; padding: 6px 9px; border: 1px solid #294358; border-radius: 4px; color: #becbd2; background: #0e2232; font: 10px var(--mono); cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
 .graph-live { color: var(--primary); }
 .graph-live i { width: 7px; height: 7px; border-radius: 50%; background: #60798b; box-shadow: none; }
 .graph-live[aria-pressed="true"] i { background: var(--primary); box-shadow: 0 0 10px var(--primary); animation: live-pulse 1.6s ease-in-out infinite; }
 .graph-live:hover, .graph-control:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: rgb(193 250 99 / 8%); }
 .graph-live:focus-visible, .graph-control:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .graph-zoom-controls { gap: 4px; padding: 2px 4px; border: 1px solid #294358; border-radius: 5px; background: rgb(7 20 33 / 55%); }
-.graph-zoom-controls output { min-width: 42px; color: var(--secondary); text-align: center; font: 10px var(--mono); }
+.graph-zoom-controls output { min-width: 42px; color: var(--secondary); text-align: center; font: 9px var(--mono); }
 .graph-control { min-width: 32px; padding-inline: 8px; }
 .graph-control:disabled { opacity: .4; cursor: not-allowed; }
 .graph-reset { padding-inline: 11px; }
-.skills-graph-wrap { position: relative; height: clamp(180px, calc(100vh - 230px), 650px); overflow: hidden; background: radial-gradient(ellipse at center, rgb(41 80 91 / 24%), transparent 62%); }
+.skills-graph-wrap { position: relative; height: 470px; overflow: hidden; background: radial-gradient(ellipse at center, rgb(41 80 91 / 24%), transparent 62%); }
 #skillGraph { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; }
 #skillGraph.is-dragging { cursor: grabbing; }
 .skills-graph-core { position: absolute; top: 50%; left: 50%; display: grid; width: 108px; height: 108px; align-content: center; justify-items: center; transform: translate(-50%, -50%); border: 1px solid #587b45; border-radius: 50%; color: var(--primary); background: rgb(7 20 33 / 92%); box-shadow: 0 0 28px rgb(193 250 99 / 16%); pointer-events: none; }
 .skills-graph-core::before { position: absolute; inset: -9px; border: 1px solid rgb(193 250 99 / 28%); border-radius: inherit; content: ''; animation: graph-core-pulse 3s ease-in-out infinite; }
-.skills-graph-core strong { font: 600 32px var(--mono); line-height: 1.2; }
-.skills-graph-core span { color: var(--muted-foreground); font: 9px var(--mono); white-space: nowrap; }
-.skills-graph-status { min-height: 38px; margin: 0; padding: 10px 20px; border-top: 1px solid var(--border); color: var(--muted-foreground); font: 11px var(--mono); }
+.skills-graph-core strong { font: 600 29px var(--mono); line-height: 1.2; }
+.skills-graph-core span { color: var(--muted-foreground); font: 8px var(--mono); white-space: nowrap; }
+.skills-graph-status { min-height: 38px; margin: 0; padding: 10px 20px; border-top: 1px solid var(--border); color: var(--muted-foreground); font: 10px var(--mono); }
 .skills-graph-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 14px 20px 19px; border-top: 1px solid var(--border); list-style: none; }
 .skills-graph-index li { padding: 0; }
-.skills-graph-index button { padding: 7px 10px; border: 1px solid #294358; border-radius: 4px; color: #becbd2; background: #0e2232; font: 11px var(--mono); cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.skills-graph-index button { padding: 7px 10px; border: 1px solid #294358; border-radius: 4px; color: #becbd2; background: #0e2232; font: 10px var(--mono); cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
 .skills-graph-index button:hover, .skills-graph-index button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: rgb(193 250 99 / 8%); }
 .skills-graph-index button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .skill-category { margin-bottom: 38px; }
@@ -635,12 +635,12 @@ a { color: inherit; text-decoration: none; }
   .skill-card p { font-size: 14px; }
   .methodology-head { min-height: 30px; gap: 9px; }
   .skills-lab { margin-bottom: 38px; }
-  .skills-lab-header { align-items: flex-start; flex-direction: column; padding: 11px 13px; font-size: 12px; }
+  .skills-lab-header { align-items: flex-start; flex-direction: column; padding: 11px 13px; font-size: 10px; }
   .skills-graph-controls { width: 100%; flex-wrap: wrap; }
   .skills-graph-index { gap: 6px; padding: 12px; }
-  .skills-graph-index button { min-height: 40px; padding: 6px 8px; font-size: 12px; }
-  .skills-graph-status { padding: 9px 12px; font-size: 12px; }
-  .graph-live, .graph-control { min-height: 44px; font-size: 12px; }
+  .skills-graph-index button { padding: 5px 7px; font-size: 10px; }
+  .skills-graph-status { padding: 9px 12px; font-size: 10px; }
+  .skills-graph-wrap { height: 360px; }
   .service-card li { font-size: 14px; }
   .contact-link span { font-size: 12px; }
   .form-group label { font-size: 12px; }
@@ -662,18 +662,6 @@ a { color: inherit; text-decoration: none; }
   #portfolio .project-card .learn { min-height: 44px; align-items: center; }
   #skills .skill-grid { grid-template-columns: 1fr; }
   #experience .check-list { grid-template-columns: 1fr; }
-  .graph-live, .graph-control { min-height: 44px; }
-  .skills-graph-index button { min-height: 44px; }
-  .skills-graph-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .graph-live { width: 100%; }
-  .graph-zoom-controls { grid-column: 1 / -1; width: 100%; justify-content: center; }
-  .graph-control { min-width: 44px; }
-  .graph-reset { grid-column: 2; width: 100%; }
-  .skills-graph-wrap { height: clamp(280px, 86vw, 360px); }
-  .skills-graph-core { width: 92px; height: 92px; }
-  .skills-graph-core strong { font-size: 28px; }
-  .skills-graph-core span { font-size: 8px; }
-  .skills-graph-status { min-height: 44px; padding: 12px 14px; line-height: 1.5; }
   .footer-social a { width: 44px; height: 44px; }
   .project-details-page .nav-wrap { gap: 8px; }
   .project-details-page .nav-wrap .brand { font-size: 16px; }
