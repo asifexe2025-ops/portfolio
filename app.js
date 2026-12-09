@@ -165,7 +165,10 @@ if (skillGraph) {
     const skillButtons = document.querySelectorAll('.skills-graph-index [data-skill-index]');
     const defaultGraphStatus = 'Drag to rotate, select a node for details, or use the graph controls.';
 
-    const getBaseGraphRadius = () => Math.min(width * 0.36, height * 0.37, 240);
+    const getBaseGraphRadius = () => {
+      const widthScale = width <= 360 ? 0.28 : width <= 400 ? 0.3 : width <= 500 ? 0.32 : 0.36;
+      return Math.min(width * widthScale, height * 0.37, 240);
+    };
     const getFitZoom = () => {
       const baseRadius = getBaseGraphRadius();
       if (!baseRadius) return 1;
@@ -179,20 +182,15 @@ if (skillGraph) {
       ));
     };
 
-    const getDefaultZoom = () => {
-      let preferredZoom = 1.15;
-      if (width <= 400) preferredZoom = 0.85;
-      else if (width < 500) preferredZoom = 1;
-      return Math.min(preferredZoom, getMaxZoom());
-    };
+    const getDefaultZoom = () => Math.min(width < 760 ? 1 : 1.15, getMaxZoom());
 
     const getMaxZoom = () => {
       let widthLimit = 1.8;
-      if (width <= 400) widthLimit = 0.95;
-      else if (width < 500) widthLimit = 1.1;
+      if (width <= 400) widthLimit = 1.2;
+      else if (width < 500) widthLimit = 1.2;
       else if (width < 760) widthLimit = 1.3;
       else if (width < 980) widthLimit = 1.5;
-      return Math.max(0.8, Math.min(widthLimit, getFitZoom()));
+      return Math.max(1, Math.min(widthLimit, getFitZoom()));
     };
 
     const updateGraphControls = () => {
