@@ -664,6 +664,16 @@ a { color: inherit; text-decoration: none; }
   #experience .check-list { grid-template-columns: 1fr; }
   .graph-live, .graph-control { min-height: 44px; }
   .skills-graph-index button { min-height: 44px; }
+  .skills-graph-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .graph-live { width: 100%; }
+  .graph-zoom-controls { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  .graph-control { min-width: 44px; }
+  .graph-reset { grid-column: 2; width: 100%; }
+  .skills-graph-wrap { height: clamp(280px, 86vw, 360px); }
+  .skills-graph-core { width: 92px; height: 92px; }
+  .skills-graph-core strong { font-size: 28px; }
+  .skills-graph-core span { font-size: 8px; }
+  .skills-graph-status { min-height: 44px; padding: 12px 14px; line-height: 1.5; }
   .footer-social a { width: 44px; height: 44px; }
   .project-details-page .nav-wrap { gap: 8px; }
   .project-details-page .nav-wrap .brand { font-size: 16px; }

@@ -163,7 +163,7 @@ if (skillGraph) {
     let projectedNodes = [];
     const skillGraphStatus = document.getElementById('skillGraphStatus');
     const skillButtons = document.querySelectorAll('.skills-graph-index [data-skill-index]');
-    const defaultGraphStatus = 'Drag to rotate, select a node for details, or use the graph controls.';
+    const defaultGraphStatus = 'Drag to rotate or select a skill from the list below.';
 
     const getBaseGraphRadius = () => Math.min(width * 0.36, height * 0.37, 240);
     const getFitZoom = () => {
@@ -279,11 +279,23 @@ if (skillGraph) {
             context.lineWidth = 1;
             context.stroke();
           }
-          context.fillStyle = isActive || isFront ? '#f4f4ed' : 'rgba(154, 171, 186, 0.55)';
-          context.font = '10px "JetBrains Mono", monospace';
-          context.textAlign = point.x > centerX ? 'left' : 'right';
-          context.textBaseline = 'middle';
-          context.fillText(point.label, point.x + (point.x > centerX ? 8 : -8), point.y);
+          const compactGraph = width <= 500;
+          const distanceFromCenter = Math.hypot(point.x - centerX, point.y - centerY);
+          if (!compactGraph || (isActive && distanceFromCenter > 58)) {
+            context.fillStyle = isActive || isFront ? '#f4f4ed' : 'rgba(154, 171, 186, 0.55)';
+            context.font = `${compactGraph && width <= 360 ? 8 : compactGraph ? 9 : 10}px "JetBrains Mono", monospace`;
+            context.textAlign = point.x > centerX ? 'left' : 'right';
+            context.textBaseline = 'middle';
+            if (compactGraph) {
+              const labelOffset = 12;
+              const distance = distanceFromCenter || 1;
+              const labelX = point.x + ((point.x - centerX) / distance) * labelOffset;
+              const labelY = point.y + ((point.y - centerY) / distance) * labelOffset;
+              context.fillText(point.label, labelX, labelY);
+            } else {
+              context.fillText(point.label, point.x + (point.x > centerX ? 8 : -8), point.y);
+            }
+          }
         });
       context.restore();
     };
