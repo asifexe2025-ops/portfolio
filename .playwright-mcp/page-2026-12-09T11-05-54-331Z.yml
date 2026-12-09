@@ -1,0 +1,778 @@
+- generic [active] [ref=e1]:
+  - generic [aria-hidden]:
+    - generic:
+      - generic: QA
+      - generic: API
+      - generic: WEB
+      - generic: UI
+      - generic: "01"
+      - generic: OK
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#mainContent"
+  - banner [ref=e43]:
+    - generic [ref=e44]:
+      - link "~/Asif B.R" [ref=e45] [cursor=pointer]:
+        - /url: "#home"
+      - navigation [ref=e46]:
+        - link "./About" [ref=e47] [cursor=pointer]:
+          - /url: "#about"
+        - link "./Experience" [ref=e48] [cursor=pointer]:
+          - /url: "#experience"
+        - link "./Skills" [ref=e49] [cursor=pointer]:
+          - /url: "#skills"
+        - link "./Services" [ref=e50] [cursor=pointer]:
+          - /url: "#services"
+        - link "./Portfolio" [ref=e51] [cursor=pointer]:
+          - /url: "#portfolio"
+        - link "./Contact" [ref=e52] [cursor=pointer]:
+          - /url: "#contact"
+  - main [ref=e53]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - text: QUALITY ASSURANCE
+          - generic [ref=e58]: //
+          - text: MANUAL + AUTOMATION
+        - heading "Asif B.R" [level=1] [ref=e59]
+        - heading "Sr. Quality Analyst" [level=2] [ref=e60]
+        - paragraph [ref=e61]: "> Ensuring reliable, user-friendly, and high-performing software solutions through meticulous testing and quality assurance."
+        - generic [ref=e62]: asif@qa:~$ run portfolio --status online
+        - generic [ref=e63]:
+          - link "View Portfolio ↓" [ref=e64] [cursor=pointer]:
+            - /url: "#portfolio"
+            - text: View Portfolio
+            - generic [ref=e65]: ↓
+          - link "✉ Get In Touch" [ref=e66] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - text: // output
+            - generic [ref=e69]: 3+
+            - generic [ref=e70]: Years Experience
+          - generic [ref=e71]:
+            - text: // output
+            - generic [ref=e72]: 30+
+            - generic [ref=e73]: Projects Completed
+          - generic [ref=e74]:
+            - text: // output
+            - generic [ref=e75]: 100%
+            - generic [ref=e76]: Client Satisfaction
+      - generic [ref=e77]:
+        - img "Asif B.R - Sr. Quality Analyst" [ref=e80]
+        - generic [ref=e81]: Available for Projects
+        - generic [ref=e83]: QA Expert
+        - generic [ref=e84]: 3+ Years
+        - generic [ref=e85]: 100% Success
+    - generic [ref=e87]:
+      - generic [ref=e88]:
+        - text: 01 / cat about.md
+        - heading "About Me" [level=2] [ref=e89]
+        - paragraph [ref=e90]: Dedicated Sr. Quality Analyst with a passion for delivering high-quality software solutions and fostering collaborative work environments.
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e94]: ♟
+            - heading "My Story" [level=3] [ref=e95]
+          - paragraph [ref=e96]: I'm Asif B.R., a Senior QA Engineer and Senior Quality Analyst with hands-on experience in end-to-end quality assurance across web and mobile applications, APIs, backend systems, and large-scale event technology platforms.
+          - paragraph [ref=e97]: At Veuz Concepts, I lead QA across connected digital ecosystems—from online registration, ticketing, payment gateways, visitor and exhibitor portals, and mobile apps to CRM, meeting platforms, onsite kiosks, POS, and badge-printing solutions. I focus on functional accuracy, reliability, security validation, data consistency, and seamless integrations across every user journey.
+          - paragraph [ref=e98]: I take ownership from requirement analysis and risk-based test planning through execution, defect management, regression, and release validation, often balancing multiple projects. Working closely with developers, project managers, and stakeholders, I help uncover issues early and deliver with confidence. To me, quality is more than finding defects—it's understanding business needs, anticipating risks, and creating dependable, intuitive experiences people can trust.
+        - generic [ref=e99]:
+          - generic [ref=e100]:
+            - generic [ref=e101]:
+              - generic [ref=e102]: 🎓
+              - heading "Education" [level=3] [ref=e103]
+            - generic [ref=e104]:
+              - heading "Bachelor's Degree" [level=4] [ref=e105]
+              - paragraph [ref=e106]: Computer Science and Engineering
+            - generic [ref=e107]:
+              - heading "Higher Secondary Education" [level=4] [ref=e108]
+              - paragraph [ref=e109]: GHSS Vayala
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - generic [ref=e112]: ◎
+              - heading "Mission" [level=3] [ref=e113]
+            - paragraph [ref=e114]: To ensure every software product I test meets the highest standards of quality, providing users with reliable, efficient, and enjoyable experiences.
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - text: 02 / git log --career
+        - heading "Work Experience" [level=2] [ref=e118]
+        - paragraph [ref=e119]: Professional journey in quality assurance and software testing
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - paragraph [ref=e122]: Senior Quality Analyst
+          - heading "Veuz Concepts" [level=3] [ref=e123]
+          - generic [ref=e124]:
+            - generic [ref=e125]: ⌖ Calicut, Kerala
+            - generic [ref=e126]: 📅 20 April 2026 – Present
+          - text: "commit: career-2026"
+        - generic [ref=e127]:
+          - paragraph [ref=e128]: Driving QA across web and mobile applications, backend systems, and enterprise event technology platforms. Partnering with development teams, project managers, and stakeholders to ensure reliability and successful delivery.
+          - heading "Key Responsibilities:" [level=4] [ref=e129]
+          - list [ref=e130]:
+            - listitem [ref=e131]:
+              - text: "[+]"
+              - strong [ref=e132]: "QA leadership:"
+              - text: Define scope, risks, strategies, scenarios, and test cases; prioritise work and coordinate teams.
+            - listitem [ref=e133]:
+              - text: "[+]"
+              - strong [ref=e134]: "Web applications:"
+              - text: Test end-to-end workflows, microsites, forms, validations, responsive UI, and cross-browser behaviour.
+            - listitem [ref=e135]:
+              - text: "[+]"
+              - strong [ref=e136]: "Backend & APIs:"
+              - text: Validate admin workflows, API requests/responses/status codes, negative cases, permissions, and data sync.
+            - listitem [ref=e137]:
+              - text: "[+]"
+              - strong [ref=e138]: "Payments:"
+              - text: Test transaction outcomes, calculations, invoices, receipts, VAT, and ticket sales reports.
+            - listitem [ref=e139]:
+              - text: "[+]"
+              - strong [ref=e140]: "Mobile apps:"
+              - text: Test Android/iOS user and organiser flows, QR/barcode scanning, check-in/out, and attendee management.
+            - listitem [ref=e141]:
+              - text: "[+]"
+              - strong [ref=e142]: "Event & onsite systems:"
+              - text: Test registration, ticketing, kiosks, Fastrack, POS, payments, badge printing/replacements, and version control.
+            - listitem [ref=e143]:
+              - text: "[+]"
+              - strong [ref=e144]: "Dashboards & reports:"
+              - text: Validate filters, revenue and transaction data against backend records; identify discrepancies.
+            - listitem [ref=e145]:
+              - text: "[+]"
+              - strong [ref=e146]: "Defects & releases:"
+              - text: Track and retest defects; run smoke, regression, integration, system, and end-to-end tests.
+          - heading "Testing Methodologies & Tools" [level=4] [ref=e147]
+          - generic [ref=e148]:
+            - generic [ref=e149]: Manual
+            - generic [ref=e150]: Functional
+            - generic [ref=e151]: Integration
+            - generic [ref=e152]: Regression
+            - generic [ref=e153]: Smoke
+            - generic [ref=e154]: System
+            - generic [ref=e155]: UAT
+            - generic [ref=e156]: API
+            - generic [ref=e157]: End-to-End
+            - generic [ref=e158]: Agile / Scrum
+            - generic [ref=e159]: SDLC / STLC
+            - generic [ref=e160]: Jira
+            - generic [ref=e161]: Trello
+            - generic [ref=e162]: Postman
+            - generic [ref=e163]: Selenium WebDriver
+            - generic [ref=e164]: TestNG
+            - generic [ref=e165]: SQL
+            - generic [ref=e166]: Browser DevTools
+      - generic [ref=e167]:
+        - generic [ref=e168]:
+          - paragraph [ref=e169]: Quality Analyst
+          - heading "Srishti Innovative, Technopark" [level=3] [ref=e170]
+          - generic [ref=e171]:
+            - generic [ref=e172]: ⌖ Thiruvananthapuram, Kerala
+            - generic [ref=e173]: 📅 July 2024 – March 2026
+          - text: "commit: career-2024"
+        - generic [ref=e174]:
+          - paragraph [ref=e175]: Leading quality assurance initiatives across multiple healthcare and education technology projects.
+          - heading "Key Responsibilities:" [level=4] [ref=e176]
+          - list [ref=e177]:
+            - listitem [ref=e178]: "[+]Requirement documentation"
+            - listitem [ref=e179]: "[+]Design collaboration"
+            - listitem [ref=e180]: "[+]Manual & automated QA"
+            - listitem [ref=e181]: "[+]Bug resolution coordination"
+            - listitem [ref=e182]: "[+]Client demonstrations"
+            - listitem [ref=e183]: "[+]Technical documentation"
+          - heading "Projects Worked On:" [level=4] [ref=e184]
+          - generic [ref=e185]:
+            - generic [ref=e186]: Clinical Vista
+            - generic [ref=e187]: Schoolman
+            - generic [ref=e188]: Medbott
+            - generic [ref=e189]: Talento
+            - generic [ref=e190]: Trans Ocean
+            - generic [ref=e191]: Trans Wave
+            - generic [ref=e192]: HRMS
+    - generic [ref=e194]:
+      - generic [ref=e195]:
+        - text: 03 / inspect skills.json
+        - heading "Skills & Expertise" [level=2] [ref=e196]
+        - paragraph [ref=e197]: Comprehensive skill set spanning technical testing capabilities and essential soft skills
+      - generic [ref=e198]:
+        - generic [ref=e199]:
+          - generic [ref=e200]: skills.json — competency graph
+          - group "Skills graph controls" [ref=e201]:
+            - button "Auto-rotate" [pressed] [ref=e202] [cursor=pointer]
+            - group "Graph zoom controls" [ref=e205]:
+              - button "Zoom out" [ref=e206] [cursor=pointer]: −
+              - status [ref=e207]: 115%
+              - button "Zoom in" [ref=e208] [cursor=pointer]: +
+            - button "Reset view" [ref=e209] [cursor=pointer]
+        - generic [ref=e210]:
+          - img "Animated 3D skills graph connecting manual testing, Selenium, TestNG, API testing, SQL, Java, functional testing, Agile, SDLC and STLC, regression, UAT, and performance testing." [ref=e211]: "Skills graph: Manual Testing, Selenium, TestNG, API Testing, SQL, Java, Functional Testing, Agile, SDLC and STLC, Regression Testing, UAT, and Performance Testing."
+          - generic:
+            - strong: QA
+            - generic: QUALITY ENGINEERING
+        - paragraph [ref=e212]: Drag to rotate, select a node for details, or use the graph controls.
+        - list "Skills shown in the graph" [ref=e213]:
+          - listitem [ref=e214]:
+            - button "Manual Testing" [ref=e215] [cursor=pointer]
+          - listitem [ref=e216]:
+            - button "Selenium" [ref=e217] [cursor=pointer]
+          - listitem [ref=e218]:
+            - button "TestNG" [ref=e219] [cursor=pointer]
+          - listitem [ref=e220]:
+            - button "API Testing" [ref=e221] [cursor=pointer]
+          - listitem [ref=e222]:
+            - button "SQL" [ref=e223] [cursor=pointer]
+          - listitem [ref=e224]:
+            - button "Java" [ref=e225] [cursor=pointer]
+          - listitem [ref=e226]:
+            - button "Functional Testing" [ref=e227] [cursor=pointer]
+          - listitem [ref=e228]:
+            - button "Agile" [ref=e229] [cursor=pointer]
+          - listitem [ref=e230]:
+            - button "SDLC / STLC" [ref=e231] [cursor=pointer]
+          - listitem [ref=e232]:
+            - button "Regression" [ref=e233] [cursor=pointer]
+          - listitem [ref=e234]:
+            - button "UAT" [ref=e235] [cursor=pointer]
+          - listitem [ref=e236]:
+            - button "Performance" [ref=e237] [cursor=pointer]
+      - generic [ref=e238]:
+        - heading "$ Technical Skills" [level=3] [ref=e239]
+        - generic [ref=e240]:
+          - generic [ref=e241]:
+            - generic [ref=e242]: QA
+            - generic [ref=e243]:
+              - heading "Core QA & Test Design" [level=4] [ref=e244]
+              - generic [ref=e245]:
+                - generic [ref=e246]: Manual Testing
+                - generic [ref=e247]: Functional Testing
+                - generic [ref=e248]: Test Case Design
+                - generic [ref=e249]: Defect Management
+          - generic [ref=e250]:
+            - generic [ref=e251]: UI
+            - generic [ref=e252]:
+              - heading "Web & Mobile" [level=4] [ref=e253]
+              - generic [ref=e254]:
+                - generic [ref=e255]: Web Testing
+                - generic [ref=e256]: Mobile Testing
+                - generic [ref=e257]: End-to-End Testing
+          - generic [ref=e258]:
+            - generic [ref=e259]: API
+            - generic [ref=e260]:
+              - heading "API & System Testing" [level=4] [ref=e261]
+              - generic [ref=e262]:
+                - generic [ref=e263]: API Testing
+                - generic [ref=e264]: Backend Testing
+                - generic [ref=e265]: Integration Testing
+          - generic [ref=e266]:
+            - generic [ref=e267]: R
+            - generic [ref=e268]:
+              - heading "Regression & Payments" [level=4] [ref=e269]
+              - generic [ref=e270]:
+                - generic [ref=e271]: Regression Testing
+                - generic [ref=e272]: Payment Gateway Testing
+          - generic [ref=e273]:
+            - generic [ref=e274]: T
+            - generic [ref=e275]:
+              - heading "Tools & Automation" [level=4] [ref=e276]
+              - generic [ref=e277]:
+                - generic [ref=e278]: Postman
+                - generic [ref=e279]: Jira
+                - generic [ref=e280]: Selenium
+                - generic [ref=e281]: TestNG
+                - generic [ref=e282]: SQL
+          - generic [ref=e283]:
+            - generic [ref=e284]: AG
+            - generic [ref=e285]:
+              - heading "Delivery" [level=4] [ref=e286]
+              - generic [ref=e287]: Agile / Scrum
+      - generic [ref=e289]:
+        - heading "$ Testing Methodologies & QA Approaches" [level=3] [ref=e290]
+        - generic [ref=e291]:
+          - generic [ref=e292]:
+            - generic [ref=e293]:
+              - generic [ref=e294]: M
+              - heading "Testing Methodologies" [level=4] [ref=e295]
+            - generic [ref=e296]:
+              - generic [ref=e297]: Black Box Testing
+              - generic [ref=e298]: Grey Box Testing
+              - generic [ref=e299]: Manual Testing
+              - generic [ref=e300]: Functional & Non-Functional Testing
+              - generic [ref=e301]: Risk-Based Testing
+              - generic [ref=e302]: Requirement-Based Testing
+              - generic [ref=e303]: Exploratory Testing
+          - generic [ref=e304]:
+            - generic [ref=e305]:
+              - generic [ref=e306]: T
+              - heading "Testing Techniques" [level=4] [ref=e307]
+            - generic [ref=e308]:
+              - generic [ref=e309]: Equivalence Partitioning
+              - generic [ref=e310]: Boundary Value Analysis
+              - generic [ref=e311]: Decision Table Testing
+              - generic [ref=e312]: State Transition Testing
+              - generic [ref=e313]: Use Case Testing
+              - generic [ref=e314]: Error Guessing
+              - generic [ref=e315]: Positive & Negative Testing
+          - generic [ref=e316]:
+            - generic [ref=e317]:
+              - generic [ref=e318]: L
+              - heading "Testing Levels" [level=4] [ref=e319]
+            - generic [ref=e320]:
+              - generic [ref=e321]: Unit Testing
+              - generic [ref=e322]: Integration Testing
+              - generic [ref=e323]: System Testing
+              - generic [ref=e324]: Acceptance Testing
+              - generic [ref=e325]: User Acceptance Testing (UAT)
+          - generic [ref=e326]:
+            - generic [ref=e327]:
+              - generic [ref=e328]: E2E
+              - heading "Testing Approaches" [level=4] [ref=e329]
+            - generic [ref=e330]:
+              - generic [ref=e331]: Smoke Testing
+              - generic [ref=e332]: Sanity Testing
+              - generic [ref=e333]: Regression Testing
+              - generic [ref=e334]: Retesting
+              - generic [ref=e335]: End-to-End Testing
+              - generic [ref=e336]: Ad-hoc Testing
+              - generic [ref=e337]: Compatibility Testing
+              - generic [ref=e338]: Responsive Testing
+              - generic [ref=e339]: Cross-Browser Testing
+              - generic [ref=e340]: Risk-Based Testing
+          - generic [ref=e341]:
+            - generic [ref=e342]:
+              - generic [ref=e343]: DEV
+              - heading "Development Methodologies" [level=4] [ref=e344]
+            - generic [ref=e345]:
+              - generic [ref=e346]: Agile
+              - generic [ref=e347]: Scrum
+              - generic [ref=e348]: Waterfall
+              - generic [ref=e349]: Iterative & Incremental Development
+              - generic [ref=e350]: Shift-Left Testing
+              - generic [ref=e351]: Continuous Testing
+      - generic [ref=e352]:
+        - heading "$ Why Choose My QA Services?" [level=3] [ref=e353]
+        - paragraph [ref=e354]: With a comprehensive blend of technical expertise and soft skills, I ensure thorough testing coverage from requirements analysis to final delivery across healthcare, education, HR, and mobile applications.
+    - generic [ref=e356]:
+      - generic [ref=e357]:
+        - text: 04 / available services
+        - heading "Services Offered" [level=2] [ref=e358]
+        - paragraph [ref=e359]: Comprehensive quality assurance and technical support services tailored to your needs
+      - generic [ref=e360]:
+        - generic [ref=e361]:
+          - text: RECOMMENDED
+          - generic [ref=e367]:
+            - heading "Software Quality Assurance" [level=3] [ref=e368]
+            - paragraph [ref=e369]: Manual & Automation Testing
+          - paragraph [ref=e370]: Comprehensive testing services ensuring software meets the highest quality standards through manual and automated approaches.
+          - heading "What's Included:" [level=4] [ref=e371]
+          - list [ref=e372]:
+            - listitem [ref=e373]: ">Functional & non-functional testing"
+            - listitem [ref=e374]: ">Test case design and execution"
+            - listitem [ref=e375]: ">Bug identification and reporting"
+            - listitem [ref=e376]: ">Regression testing"
+            - listitem [ref=e377]: ">User acceptance testing"
+            - listitem [ref=e378]: ">Performance testing"
+          - link "Get Started" [ref=e379] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e380]:
+          - generic [ref=e385]:
+            - heading "Test Automation" [level=3] [ref=e386]
+            - paragraph [ref=e387]: Selenium & TestNG
+          - paragraph [ref=e388]: Efficient test automation solutions using industry-standard tools to reduce manual effort and increase coverage.
+          - heading "What's Included:" [level=4] [ref=e389]
+          - list [ref=e390]:
+            - listitem [ref=e391]: ">Selenium WebDriver scripts"
+            - listitem [ref=e392]: ">TestNG framework"
+            - listitem [ref=e393]: ">API test automation"
+            - listitem [ref=e394]: ">CI/CD integration"
+            - listitem [ref=e395]: ">Cross-browser testing"
+            - listitem [ref=e396]: ">Maintenance and support"
+          - link "Get Started" [ref=e397] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e398]:
+          - generic [ref=e405]:
+            - heading "Hardware & Networking" [level=3] [ref=e406]
+            - paragraph [ref=e407]: Technical Support
+          - paragraph [ref=e408]: Hardware and networking support to ensure infrastructure supports optimal software performance.
+          - heading "What's Included:" [level=4] [ref=e409]
+          - list [ref=e410]:
+            - listitem [ref=e411]: ">Hardware troubleshooting"
+            - listitem [ref=e412]: ">Network configuration"
+            - listitem [ref=e413]: ">Environment setup"
+            - listitem [ref=e414]: ">Performance optimization"
+            - listitem [ref=e415]: ">System integration testing"
+            - listitem [ref=e416]: ">Technical documentation"
+          - link "Get Started" [ref=e417] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e418]:
+          - generic [ref=e426]:
+            - heading "Support Engineering" [level=3] [ref=e427]
+            - paragraph [ref=e428]: Client & Technical Support
+          - paragraph [ref=e429]: Comprehensive support including client training, technical documentation, and ongoing assistance.
+          - heading "What's Included:" [level=4] [ref=e430]
+          - list [ref=e431]:
+            - listitem [ref=e432]: ">Client training sessions"
+            - listitem [ref=e433]: ">Technical documentation"
+            - listitem [ref=e434]: ">Issue resolution"
+            - listitem [ref=e435]: ">System maintenance"
+            - listitem [ref=e436]: ">User support"
+            - listitem [ref=e437]: ">Knowledge transfer"
+          - link "Get Started" [ref=e438] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=e439]:
+        - heading "Ready to Enhance Your Software Quality?" [level=3] [ref=e440]
+        - paragraph [ref=e441]: Let's discuss how my quality assurance expertise can help ensure reliability, performance, and user satisfaction.
+        - link "Start Your Project" [ref=e442] [cursor=pointer]:
+          - /url: "#contact"
+    - generic [ref=e444]:
+      - generic [ref=e445]:
+        - text: 05 / ls ./projects
+        - heading "Project Portfolio" [level=2] [ref=e446]
+        - paragraph [ref=e447]: Current and previous QA projects across event technology, web platforms, healthcare, HR, finance, and more
+      - heading "$ Current & Recent Projects" [level=3] [ref=e448]
+      - generic [ref=e449]:
+        - article [ref=e450]:
+          - generic [ref=e451]: Event Technology
+          - heading "GITEX GLOBAL" [level=3] [ref=e456]
+          - paragraph [ref=e457]: Quality assurance across connected platforms for registration, ticketing, visitor and exhibitor services, CRM, meetings, and event administration.
+          - heading "Testing Focus:" [level=4] [ref=e458]
+          - generic [ref=e459]:
+            - generic [ref=e460]: Web
+            - generic [ref=e461]: Backend
+            - generic [ref=e462]: Registration
+            - generic [ref=e463]: Ticketing
+            - generic [ref=e464]: CRM
+            - generic [ref=e465]: Meetings
+            - generic [ref=e466]: Mobile
+            - generic [ref=e467]: Reporting
+            - generic [ref=e468]: Integration
+          - link "View project details →" [ref=e469] [cursor=pointer]:
+            - /url: project-details.html#gitex-global
+        - article [ref=e470]:
+          - generic [ref=e471]: Exhibition
+          - heading "Al Ain International Hunting & Equestrian Exhibition (AAIHEX) 2026" [level=3] [ref=e476]
+          - paragraph [ref=e477]: End-to-end QA for the event ecosystem, including ticket management, payments, POS, financial dashboards, reporting, and mobile applications.
+          - heading "Testing Focus:" [level=4] [ref=e478]
+          - generic [ref=e479]:
+            - generic [ref=e480]: Frontend
+            - generic [ref=e481]: Backend
+            - generic [ref=e482]: Tickets
+            - generic [ref=e483]: Payments
+            - generic [ref=e484]: POS
+            - generic [ref=e485]: Dashboards
+            - generic [ref=e486]: Reporting
+            - generic [ref=e487]: Mobile
+          - link "View project details →" [ref=e488] [cursor=pointer]:
+            - /url: project-details.html#aaihex-2026
+        - article [ref=e489]:
+          - generic [ref=e490]: Food & Manufacturing
+          - heading "Saudi Food Show & Saudi Food Manufacturing" [level=3] [ref=e495]
+          - paragraph [ref=e496]: Led QA across two concurrent events, from online registration and payments to mobile apps, APIs, exhibitor tools, and onsite operations.
+          - heading "Testing Focus:" [level=4] [ref=e497]
+          - generic [ref=e498]:
+            - generic [ref=e499]: Web
+            - generic [ref=e500]: Mobile
+            - generic [ref=e501]: API
+            - generic [ref=e502]: Payments SAR/USD
+            - generic [ref=e503]: Meetings
+            - generic [ref=e504]: Kiosk
+            - generic [ref=e505]: Fastrack
+            - generic [ref=e506]: Registration Desk
+            - generic [ref=e507]: Badge Printing
+            - generic [ref=e508]: Integration
+          - link "View project details →" [ref=e509] [cursor=pointer]:
+            - /url: project-details.html#saudi-food-shows
+        - article [ref=e510]:
+          - generic [ref=e511]: Multi-Event Platform
+          - heading "ISM / PLME / GFM / GFH 2026" [level=3] [ref=e516]
+          - paragraph [ref=e517]: Led testing across microsites, visitor portals, mobile apps, APIs, kiosks, backend administration, and onsite registration. Registration was free, with no payment gateway.
+          - heading "Testing Focus:" [level=4] [ref=e518]
+          - generic [ref=e519]:
+            - generic [ref=e520]: Microsites
+            - generic [ref=e521]: Visitor Portal
+            - generic [ref=e522]: Mobile
+            - generic [ref=e523]: API
+            - generic [ref=e524]: Self Registration
+            - generic [ref=e525]: Fastrack
+            - generic [ref=e526]: Registration Desk
+            - generic [ref=e527]: QR/Barcode
+            - generic [ref=e528]: Badge Printing
+            - generic [ref=e529]: Integration
+          - link "View project details →" [ref=e530] [cursor=pointer]:
+            - /url: project-details.html#ism-platforms-2026
+        - article [ref=e531]:
+          - generic [ref=e532]: Event Registration
+          - heading "STOT Saudi 2026 – STOTME 2026" [level=3] [ref=e537]
+          - paragraph [ref=e538]: Led QA for the event microsite, delegate registration, backend processes, and credential validation—from first visit through badge generation.
+          - heading "Testing Focus:" [level=4] [ref=e539]
+          - generic [ref=e540]:
+            - generic [ref=e541]: Website
+            - generic [ref=e542]: Registration
+            - generic [ref=e543]: Backend
+            - generic [ref=e544]: Business Logic
+            - generic [ref=e545]: Security
+            - generic [ref=e546]: Badge
+            - generic [ref=e547]: QR/Barcode
+            - generic [ref=e548]: Regression
+            - generic [ref=e549]: End-to-End
+          - link "View project details →" [ref=e550] [cursor=pointer]:
+            - /url: project-details.html#stot-saudi-2026
+        - article [ref=e551]:
+          - generic [ref=e552]: Bilingual Web
+          - heading "MBUZZ Website & Backend" [level=3] [ref=e557]
+          - paragraph [ref=e558]: Comprehensive website and backend QA focused on English and Arabic consistency, responsive behavior, functionality, and user experience.
+          - heading "Testing Focus:" [level=4] [ref=e559]
+          - generic [ref=e560]:
+            - generic [ref=e561]: Web
+            - generic [ref=e562]: Backend
+            - generic [ref=e563]: English & Arabic
+            - generic [ref=e564]: Responsive
+            - generic [ref=e565]: Functional
+            - generic [ref=e566]: UI Consistency
+            - generic [ref=e567]: Regression
+          - link "View project details →" [ref=e568] [cursor=pointer]:
+            - /url: project-details.html#mbuzz-website-backend
+        - article [ref=e569]:
+          - generic [ref=e570]: Event Technology
+          - heading "GITEX Nigeria 2026 – EventXpro" [level=3] [ref=e575]
+          - paragraph [ref=e576]: QA for EventXpro event workflows spanning visitor registration, ticketing, exhibitors, CRM, meetings, mobile, and onsite operations.
+          - heading "Testing Focus:" [level=4] [ref=e577]
+          - generic [ref=e578]:
+            - generic [ref=e579]: Web
+            - generic [ref=e580]: Backend
+            - generic [ref=e581]: Registration
+            - generic [ref=e582]: Ticketing
+            - generic [ref=e583]: Exhibitors
+            - generic [ref=e584]: CRM
+            - generic [ref=e585]: Meetings
+            - generic [ref=e586]: Mobile
+            - generic [ref=e587]: Payments
+            - generic [ref=e588]: Kiosks
+            - generic [ref=e589]: Reporting
+          - link "View project details →" [ref=e590] [cursor=pointer]:
+            - /url: project-details.html#gitex-nigeria-2026
+      - heading "$ Previous Projects" [level=3] [ref=e591]
+      - generic [ref=e592]:
+        - article [ref=e593]:
+          - generic [ref=e594]: Management System
+          - heading "Rent Furniture" [level=3] [ref=e599]
+          - paragraph [ref=e600]: Furniture management with inventory tracking, customer management, and automated billing.
+          - heading "Testing Focus:" [level=4] [ref=e601]
+          - generic [ref=e602]:
+            - generic [ref=e603]: Manual
+            - generic [ref=e604]: Database
+            - generic [ref=e605]: UI/UX
+          - link "Learn More →" [ref=e606] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e607]:
+          - generic [ref=e608]: HR Management
+          - heading "Eva Portal" [level=3] [ref=e613]
+          - paragraph [ref=e614]: Employee management for staff records, attendance, performance, and payroll integration.
+          - heading "Testing Focus:" [level=4] [ref=e615]
+          - generic [ref=e616]:
+            - generic [ref=e617]: System
+            - generic [ref=e618]: Integration
+            - generic [ref=e619]: Security
+          - link "Learn More →" [ref=e620] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e621]:
+          - generic [ref=e622]: Mobile App
+          - heading "Talento" [level=3] [ref=e627]
+          - paragraph [ref=e628]: Cross-platform talent management application for recruitment and interview scheduling.
+          - heading "Testing Focus:" [level=4] [ref=e629]
+          - generic [ref=e630]:
+            - generic [ref=e631]: Mobile
+            - generic [ref=e632]: Android
+            - generic [ref=e633]: API
+          - link "Learn More →" [ref=e634] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e635]:
+          - generic [ref=e636]: Collaboration
+          - heading "Project Share" [level=3] [ref=e641]
+          - paragraph [ref=e642]: Platform for skill and project management, knowledge sharing, and resource tracking.
+          - heading "Testing Focus:" [level=4] [ref=e643]
+          - generic [ref=e644]:
+            - generic [ref=e645]: Web
+            - generic [ref=e646]: UAT
+            - generic [ref=e647]: Accessibility
+          - link "Learn More →" [ref=e648] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e649]:
+          - generic [ref=e650]: FinTech
+          - heading "Digital Wallet Transaction" [level=3] [ref=e655]
+          - paragraph [ref=e656]: Secure multi-currency wallet supporting exchanges, payments, and financial reporting.
+          - heading "Testing Focus:" [level=4] [ref=e657]
+          - generic [ref=e658]:
+            - generic [ref=e659]: Security
+            - generic [ref=e660]: Payment
+            - generic [ref=e661]: Load
+          - link "Learn More →" [ref=e662] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e663]:
+          - generic [ref=e664]: Healthcare
+          - heading "Clinical Vista" [level=3] [ref=e669]
+          - paragraph [ref=e670]: Hospital management system for patient records, appointments, and medical billing.
+          - heading "Testing Focus:" [level=4] [ref=e671]
+          - generic [ref=e672]:
+            - generic [ref=e673]: Healthcare
+            - generic [ref=e674]: Data
+            - generic [ref=e675]: Workflow
+          - link "Learn More →" [ref=e676] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e677]:
+          - generic [ref=e678]: Maritime Software
+          - heading "Trans Ocean & Trans Wave" [level=3] [ref=e683]
+          - paragraph [ref=e684]: Maritime service application for requests, scheduling, tracking, and reporting.
+          - heading "Testing Focus:" [level=4] [ref=e685]
+          - generic [ref=e686]:
+            - generic [ref=e687]: Functional
+            - generic [ref=e688]: Regression
+            - generic [ref=e689]: UAT
+          - link "Learn More →" [ref=e690] [cursor=pointer]:
+            - /url: "#contact"
+        - article [ref=e691]:
+          - generic [ref=e692]: HR Management
+          - heading "HRMS" [level=3] [ref=e697]
+          - paragraph [ref=e698]: Web-based system for onboarding, payroll, leave, attendance, and performance.
+          - heading "Testing Focus:" [level=4] [ref=e699]
+          - generic [ref=e700]:
+            - generic [ref=e701]: System
+            - generic [ref=e702]: SQL
+            - generic [ref=e703]: Agile
+          - link "Learn More →" [ref=e704] [cursor=pointer]:
+            - /url: "#contact"
+      - heading "$ Mobile Apps Tested" [level=3] [ref=e705]
+      - generic [ref=e706]:
+        - article [ref=e707]:
+          - generic [ref=e708]: GITEX Projects
+          - heading "GITEX Event Apps" [level=3] [ref=e713]
+          - paragraph [ref=e714]: Mobile app coverage for GITEX GLOBAL, GITEX Nigeria, and applicable GITEX projects.
+          - heading "Apps Tested:" [level=4] [ref=e715]
+          - generic [ref=e716]:
+            - generic [ref=e717]: Visitor Mobile App · Android & iOS
+            - generic [ref=e718]: Organiser App
+        - article [ref=e719]:
+          - generic [ref=e720]: Mobile Apps
+          - heading "Talemia" [level=3] [ref=e725]
+          - paragraph [ref=e726]: Trainer and member applications tested on both major mobile platforms.
+          - heading "Apps Tested:" [level=4] [ref=e727]
+          - generic [ref=e728]:
+            - generic [ref=e729]: Trainer App · Android & iOS
+            - generic [ref=e730]: Member App · Android & iOS
+        - article [ref=e731]:
+          - generic [ref=e732]: AAIHEX 2026
+          - heading "AAIHEX Visitor App" [level=3] [ref=e737]
+          - paragraph [ref=e738]: Visitor mobile application testing for the Al Ain International Hunting & Equestrian Exhibition.
+          - heading "Apps Tested:" [level=4] [ref=e739]
+          - generic [ref=e740]: Visitor Mobile App · Android & iOS
+        - article [ref=e742]:
+          - generic [ref=e743]: Mobile App
+          - heading "Trackify" [level=3] [ref=e748]
+          - paragraph [ref=e749]: Mobile application tested across Android and iOS devices.
+          - heading "Apps Tested:" [level=4] [ref=e750]
+          - generic [ref=e751]: Mobile App · Android & iOS
+      - generic [ref=e753]:
+        - heading "Cross-Domain QA Project Experience" [level=3] [ref=e754]
+        - paragraph [ref=e755]: From global exhibitions and onsite event platforms to healthcare, HR, finance, maritime, and collaboration systems, this portfolio reflects quality assurance across varied products and delivery environments.
+        - generic [ref=e756]:
+          - generic [ref=e757]:
+            - strong [ref=e758]: 30+
+            - text: Projects Tested
+          - generic [ref=e759]:
+            - strong [ref=e760]: "15"
+            - text: Featured Projects
+          - generic [ref=e761]:
+            - strong [ref=e762]: 100%
+            - text: Quality Delivered
+          - generic [ref=e763]:
+            - strong [ref=e764]: "0"
+            - text: Critical Bugs in Production
+    - generic [ref=e766]:
+      - generic [ref=e767]:
+        - text: 06 / ./contact.sh
+        - heading "Get In Touch" [level=2] [ref=e768]
+        - paragraph [ref=e769]: Ready to ensure your software meets the highest quality standards? Let's discuss your project requirements.
+      - generic [ref=e770]:
+        - generic [ref=e771]:
+          - generic [ref=e772]:
+            - heading "Let's Connect" [level=3] [ref=e773]
+            - paragraph [ref=e774]: I'm interested in discussing new opportunities, collaborations, or connecting with fellow QA professionals.
+            - link "✉ Email asifbr2000@gmail.com" [ref=e775] [cursor=pointer]:
+              - /url: mailto:asifbr2000@gmail.com
+              - generic [ref=e776]: ✉
+              - generic [ref=e777]:
+                - strong [ref=e778]: Email
+                - text: asifbr2000@gmail.com
+            - link "☎ Phone +91 9656069627" [ref=e779] [cursor=pointer]:
+              - /url: tel:+919656069627
+              - generic [ref=e780]: ☎
+              - generic [ref=e781]:
+                - strong [ref=e782]: Phone
+                - text: +91 9656069627
+            - link "in LinkedIn asifbr23" [ref=e783] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/asifbr23?utm_source=share_via&utm_content=profile&utm_medium=member_android
+              - generic [ref=e784]: in
+              - generic [ref=e785]:
+                - strong [ref=e786]: LinkedIn
+                - text: asifbr23
+          - generic [ref=e787]:
+            - heading "Availability" [level=3] [ref=e788]
+            - paragraph [ref=e789]: Available for new projects
+            - paragraph [ref=e791]: Thiruvananthapuram, Kerala, India
+            - paragraph [ref=e792]: Open to full-time opportunities and freelance projects. Remote preferred.
+        - generic [ref=e793]:
+          - heading "Send a Message" [level=3] [ref=e794]
+          - generic [ref=e795]:
+            - generic [ref=e796]:
+              - generic [ref=e797]:
+                - generic [ref=e798]: Name *
+                - textbox "Name *" [ref=e799]:
+                  - /placeholder: Your Name
+              - generic [ref=e800]:
+                - generic [ref=e801]: Email *
+                - textbox "Email *" [ref=e802]:
+                  - /placeholder: you@example.com
+            - generic [ref=e803]:
+              - generic [ref=e804]: Subject *
+              - textbox "Subject *" [ref=e805]:
+                - /placeholder: Project Inquiry
+            - generic [ref=e806]:
+              - generic [ref=e807]: Message *
+              - textbox "Message *" [ref=e808]:
+                - /placeholder: Tell me about your project...
+            - button "Send Message ✉" [ref=e809] [cursor=pointer]
+            - status [ref=e810]: Message sent successfully!
+      - generic [ref=e811]:
+        - heading "Ready to Start Your Project?" [level=3] [ref=e812]
+        - paragraph [ref=e813]: Let's work together to deliver exceptional user experiences through comprehensive quality assurance.
+        - link "Start the Conversation" [ref=e814] [cursor=pointer]:
+          - /url: mailto:asifbr2000@gmail.com?subject=Project%20Inquiry&body=Hi%20Asif%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.
+  - contentinfo [ref=e815]:
+    - generic [ref=e816]:
+      - generic [ref=e817]:
+        - generic [ref=e818]:
+          - link "~/Asif B.R" [ref=e819] [cursor=pointer]:
+            - /url: "#home"
+          - paragraph [ref=e820]: Sr. Quality Analyst
+        - generic [ref=e821]:
+          - link "Email" [ref=e822] [cursor=pointer]:
+            - /url: mailto:asifbr2000@gmail.com
+            - text: ✉
+          - link "Phone" [ref=e823] [cursor=pointer]:
+            - /url: tel:+919656069627
+            - text: ☎
+          - link "LinkedIn" [ref=e824] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/asifbr23?utm_source=share_via&utm_content=profile&utm_medium=member_android
+            - text: in
+        - generic [ref=e825]: © 2026 Asif B.R. All rights reserved.Made for quality software
+      - generic [ref=e826]:
+        - link "About" [ref=e827] [cursor=pointer]:
+          - /url: "#about"
+        - link "Experience" [ref=e828] [cursor=pointer]:
+          - /url: "#experience"
+        - link "Skills" [ref=e829] [cursor=pointer]:
+          - /url: "#skills"
+        - link "Services" [ref=e830] [cursor=pointer]:
+          - /url: "#services"
+        - link "Portfolio" [ref=e831] [cursor=pointer]:
+          - /url: "#portfolio"
+        - link "Contact" [ref=e832] [cursor=pointer]:
+          - /url: "#contact"

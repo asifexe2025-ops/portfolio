@@ -9,17 +9,67 @@
   <meta name="keywords" content="Sr. Quality Analyst, Software Testing, QA Engineer, Manual Testing, Automation Testing, Selenium, TestNG">
   <meta name="theme-color" content="#071421">
   <link rel="stylesheet" href="styles.css">
+  <script src="visual-effects.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
+  <div class="ambient-effects" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ambient-orb ambient-orb-one"></div>
+    <div class="ambient-orb ambient-orb-two"></div>
+    <div class="ambient-cube">
+      <span class="cube-face cube-front">QA</span><span class="cube-face cube-back">API</span>
+      <span class="cube-face cube-right">WEB</span><span class="cube-face cube-left">UI</span>
+      <span class="cube-face cube-top">01</span><span class="cube-face cube-bottom">OK</span>
+    </div>
+  </div>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="project-icon-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M8 15h2"></path><path d="m14 16 2 2 4-4"></path></symbol>
+    <symbol id="project-icon-exhibition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 9-16 9 16H3zM12 4v16m-4 0 4-7 4 7"></path></symbol>
+    <symbol id="project-icon-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V9l6 5V6l6 4v11H3z"></path><path d="M7 18h.01M11 18h.01M15 18h.01M19 18h.01"></path></symbol>
+    <symbol id="project-icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><rect x="7" y="13" width="4" height="4" rx=".5"></rect><rect x="14" y="13" width="4" height="4" rx=".5"></rect></symbol>
+    <symbol id="project-icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M8 11l1.5 1.5L12 10m2 1h2M8 16l1.5 1.5L12 15m2 1h2"></path></symbol>
+    <symbol id="project-icon-browser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path><circle cx="15" cy="14" r="3.5"></circle><path d="M11.5 14h7M15 10.5c1 1 1 6 0 7"></path></symbol>
+    <symbol id="project-icon-furniture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 19v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M5 16h14M6 19v2m12-2v2"></path></symbol>
+    <symbol id="project-icon-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0m2-9a3 3 0 1 0 0-6m1 8a5 5 0 0 1 3 7"></path></symbol>
+    <symbol id="project-icon-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M11 18h2"></path></symbol>
+    <symbol id="project-icon-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="6" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><path d="m7.3 11 9.3-4m-9.3 6 9.3 4"></path></symbol>
+    <symbol id="project-icon-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="2"></rect><path d="M3 10h18M16 15h2M6 6V4a2 2 0 0 1 2-2h10"></path></symbol>
+    <symbol id="project-icon-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path><path d="M12 7v8m-4-4h8"></path></symbol>
+    <symbol id="project-icon-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18l-3 5H6l-3-5zM5 16V9h8v7m0-4h6v4M8 9V5l5 4M3 21a4 4 0 0 0 6 0 4 4 0 0 0 6 0 4 4 0 0 0 6 0"></path></symbol>
+    <symbol id="project-icon-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+    <symbol id="project-icon-learning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9zM6 11v5c4 3 8 3 12 0v-5M22 9v6"></path></symbol>
+  </svg>
   <a class="skip-link" href="#mainContent">Skip to content</a>
   <div class="loading-screen" id="loadingScreen">
-    <div class="loading-content">
-      <div class="loading-logo">◈</div>
-      <h1>Asif B.R</h1>
-      <p>Sr. Quality Analyst Portfolio</p>
-      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="progress-text" id="progressText">Initializing...</div>
+    <div class="loading-stage">
+      <div class="loading-helix-wrap" aria-hidden="true">
+        <div class="loading-satellite loading-satellite-left"><b>01</b><span>WEB / QA</span></div>
+        <div class="loading-satellite loading-satellite-right"><b>02</b><span>API / TEST</span></div>
+        <div class="helix-orbit"></div>
+        <div class="dna-helix">
+          <span class="dna-rung" style="--offset:0px;--angle:0deg"></span>
+          <span class="dna-rung" style="--offset:22px;--angle:30deg"></span>
+          <span class="dna-rung" style="--offset:44px;--angle:60deg"></span>
+          <span class="dna-rung" style="--offset:66px;--angle:90deg"></span>
+          <span class="dna-rung" style="--offset:88px;--angle:120deg"></span>
+          <span class="dna-rung" style="--offset:110px;--angle:150deg"></span>
+          <span class="dna-rung" style="--offset:132px;--angle:180deg"></span>
+          <span class="dna-rung" style="--offset:154px;--angle:210deg"></span>
+          <span class="dna-rung" style="--offset:176px;--angle:240deg"></span>
+          <span class="dna-rung" style="--offset:198px;--angle:270deg"></span>
+          <span class="dna-rung" style="--offset:220px;--angle:300deg"></span>
+          <span class="dna-rung" style="--offset:242px;--angle:330deg"></span>
+        </div>
+        <div class="helix-platform"></div>
+      </div>
+      <div class="loading-info">
+        <div class="loading-topline"><span class="loading-label"><i></i> QUALITY ASSURANCE PORTFOLIO</span><span class="loading-build">SYSTEM / 01</span></div>
+        <div class="loading-identity"><h1>Asif B.R</h1><p>Senior QA Engineer <span>/</span> Senior Quality Analyst</p></div>
+        <div class="progress-meta"><span class="progress-text" id="progressText" aria-live="polite">Initializing...</span><span id="progressValue">00%</span></div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="loading-footer"><span>QUALITY FIRST</span><span>RELIABILITY / EXPERIENCE</span></div>
+      </div>
     </div>
   </div>
 
@@ -67,10 +117,10 @@
       <div class="container">
         <div class="section-heading reveal"><h2>About <span class="hero-text">Me</span></h2><p>Dedicated Sr. Quality Analyst with a passion for delivering high-quality software solutions and fostering collaborative work environments.</p></div>
         <div class="about-grid">
-          <div class="glass-card card-pad reveal"><div class="card-title"><div class="icon-box">♟</div><h3>My Story</h3></div><p>I am a dedicated Sr. Quality Analyst with expertise in both manual and automated testing. My approach focuses on ensuring software reliability, user-friendliness, and optimal performance.</p><p>I believe in collaborative work environments where quality is a shared responsibility. My goal is to bridge the gap between development and user experience through comprehensive testing strategies and continuous improvement.</p></div>
-          <div>
+          <div class="glass-card card-pad reveal"><div class="card-title"><div class="icon-box">♟</div><h3>My Story</h3></div><p>I'm Asif B.R., a Senior QA Engineer and Senior Quality Analyst with hands-on experience in end-to-end quality assurance across web and mobile applications, APIs, backend systems, and large-scale event technology platforms.</p><p>At Veuz Concepts, I lead QA across connected digital ecosystems—from online registration, ticketing, payment gateways, visitor and exhibitor portals, and mobile apps to CRM, meeting platforms, onsite kiosks, POS, and badge-printing solutions. I focus on functional accuracy, reliability, security validation, data consistency, and seamless integrations across every user journey.</p><p>I take ownership from requirement analysis and risk-based test planning through execution, defect management, regression, and release validation, often balancing multiple projects. Working closely with developers, project managers, and stakeholders, I help uncover issues early and deliver with confidence. To me, quality is more than finding defects—it's understanding business needs, anticipating risks, and creating dependable, intuitive experiences people can trust.</p></div>
+          <div class="about-side-cards">
             <div class="glass-card card-pad reveal"><div class="card-title"><div class="icon-box">🎓</div><h3>Education</h3></div><div class="timeline"><h4>Bachelor's Degree</h4><p>Computer Science and Engineering</p></div><div class="timeline"><h4>Higher Secondary Education</h4><p>GHSS Vayala</p></div></div>
-            <div class="glass-card card-pad reveal" style="margin-top:24px"><div class="card-title"><div class="icon-box">◎</div><h3>Mission</h3></div><p>To ensure every software product I test meets the highest standards of quality, providing users with reliable, efficient, and enjoyable experiences.</p></div>
+            <div class="glass-card card-pad about-mission-card reveal"><div class="card-title"><div class="icon-box">◎</div><h3>Mission</h3></div><p>To ensure every software product I test meets the highest standards of quality, providing users with reliable, efficient, and enjoyable experiences.</p></div>
           </div>
         </div>
       </div>
@@ -79,8 +129,34 @@
     <section class="section section-alt" id="experience">
       <div class="container">
         <div class="section-heading reveal"><h2>Work <span class="hero-text">Experience</span></h2><p>Professional journey in quality assurance and software testing</p></div>
+        <div class="glass-card card-pad experience-card current-role reveal">
+          <div>
+            <p class="badge">Senior Quality Analyst</p>
+            <h3>Veuz Concepts</h3>
+            <div class="meta"><span>⌖ Calicut, Kerala</span><span>📅 20 April 2026 – Present</span></div>
+          </div>
+          <div>
+            <p class="job-description">Driving QA across web and mobile applications, backend systems, and enterprise event technology platforms. Partnering with development teams, project managers, and stakeholders to ensure reliability and successful delivery.</p>
+            <h4>Key Responsibilities:</h4>
+            <ul class="check-list">
+              <li><strong>QA leadership:</strong> Define scope, risks, strategies, scenarios, and test cases; prioritise work and coordinate teams.</li>
+              <li><strong>Web applications:</strong> Test end-to-end workflows, microsites, forms, validations, responsive UI, and cross-browser behaviour.</li>
+              <li><strong>Backend & APIs:</strong> Validate admin workflows, API requests/responses/status codes, negative cases, permissions, and data sync.</li>
+              <li><strong>Payments:</strong> Test transaction outcomes, calculations, invoices, receipts, VAT, and ticket sales reports.</li>
+              <li><strong>Mobile apps:</strong> Test Android/iOS user and organiser flows, QR/barcode scanning, check-in/out, and attendee management.</li>
+              <li><strong>Event & onsite systems:</strong> Test registration, ticketing, kiosks, Fastrack, POS, payments, badge printing/replacements, and version control.</li>
+              <li><strong>Dashboards & reports:</strong> Validate filters, revenue and transaction data against backend records; identify discrepancies.</li>
+              <li><strong>Defects & releases:</strong> Track and retest defects; run smoke, regression, integration, system, and end-to-end tests.</li>
+            </ul>
+            <h4>Testing Methodologies & Tools</h4>
+            <div class="tags">
+              <span class="tag">Manual</span><span class="tag">Functional</span><span class="tag">Integration</span><span class="tag">Regression</span><span class="tag">Smoke</span><span class="tag">System</span><span class="tag">UAT</span><span class="tag">API</span><span class="tag">End-to-End</span><span class="tag">Agile / Scrum</span><span class="tag">SDLC / STLC</span>
+              <span class="tag">Jira</span><span class="tag">Trello</span><span class="tag">Postman</span><span class="tag">Selenium WebDriver</span><span class="tag">TestNG</span><span class="tag">SQL</span><span class="tag">Browser DevTools</span>
+            </div>
+          </div>
+        </div>
         <div class="glass-card card-pad experience-card reveal">
-          <div><p class="badge">Sr. Quality Analyst</p><h3>Srishti Innovative, Technopark</h3><div class="meta"><span>📅 July 2024 – Present</span><span>⌖ Thiruvananthapuram, Kerala</span></div></div>
+          <div><p class="badge">Quality Analyst</p><h3>Srishti Innovative, Technopark</h3><div class="meta"><span>⌖ Thiruvananthapuram, Kerala</span><span>📅 July 2024 – March 2026</span></div></div>
           <div><p class="job-description">Leading quality assurance initiatives across multiple healthcare and education technology projects.</p><h4>Key Responsibilities:</h4><ul class="check-list"><li>Requirement documentation</li><li>Design collaboration</li><li>Manual & automated QA</li><li>Bug resolution coordination</li><li>Client demonstrations</li><li>Technical documentation</li></ul><h4>Projects Worked On:</h4><div class="tags"><span class="tag">Clinical Vista</span><span class="tag">Schoolman</span><span class="tag">Medbott</span><span class="tag">Talento</span><span class="tag">Trans Ocean</span><span class="tag">Trans Wave</span><span class="tag">HRMS</span></div></div>
         </div>
       </div>
@@ -90,14 +166,25 @@
       <div class="container">
         <div class="section-heading reveal"><h2>Skills & <span class="hero-text">Expertise</span></h2><p>Comprehensive skill set spanning technical testing capabilities and essential soft skills</p></div>
         <div class="skills-lab reveal">
-          <div class="skills-lab-header"><span><b>skills.json</b> — competency graph</span><span class="graph-live"><i></i> AUTO-ROTATE / DRAG</span></div>
+          <div class="skills-lab-header">
+            <span><b>skills.json</b> — competency graph</span>
+            <div class="skills-graph-controls" role="group" aria-label="Skills graph controls">
+              <button class="graph-live" id="graphAutoRotate" type="button" aria-pressed="true"><i></i><span>Auto-rotate</span></button>
+              <div class="graph-zoom-controls" role="group" aria-label="Graph zoom controls">
+                <button class="graph-control" id="graphZoomOut" type="button" aria-label="Zoom out">−</button>
+                <output id="graphZoomValue" aria-live="polite">100%</output>
+                <button class="graph-control" id="graphZoomIn" type="button" aria-label="Zoom in">+</button>
+              </div>
+              <button class="graph-control graph-reset" id="graphReset" type="button">Reset view</button>
+            </div>
+          </div>
           <div class="skills-graph-wrap">
             <canvas id="skillGraph" role="img" aria-label="Animated 3D skills graph connecting manual testing, Selenium, TestNG, API testing, SQL, Java, functional testing, Agile, SDLC and STLC, regression, UAT, and performance testing.">
               Skills graph: Manual Testing, Selenium, TestNG, API Testing, SQL, Java, Functional Testing, Agile, SDLC and STLC, Regression Testing, UAT, and Performance Testing.
             </canvas>
             <div class="skills-graph-core"><strong>QA</strong><span>QUALITY ENGINEERING</span></div>
           </div>
-          <p class="skills-graph-status" id="skillGraphStatus" aria-live="polite">Drag the graph to rotate it, or select a skill node.</p>
+          <p class="skills-graph-status" id="skillGraphStatus" aria-live="polite">Drag to rotate, select a node for details, or use the graph controls.</p>
           <ul class="skills-graph-index" aria-label="Skills shown in the graph">
             <li><button type="button" data-skill-index="0" aria-pressed="false">Manual Testing</button></li>
             <li><button type="button" data-skill-index="1" aria-pressed="false">Selenium</button></li>
@@ -114,18 +201,19 @@
           </ul>
         </div>
         <div class="skill-category reveal"><h3>Technical Skills</h3><div class="skill-grid">
-          <div class="glass-card skill-card"><div class="icon-box">T</div><div><h4>Manual Testing</h4><p>Comprehensive manual test execution and validation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">⚙</div><div><h4>Automation Testing</h4><p>Selenium and TestNG framework automation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">⌁</div><div><h4>API Testing</h4><p>REST API testing and validation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">J</div><div><h4>Java</h4><p>Programming for test automation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">DB</div><div><h4>SQL</h4><p>Database testing and validation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">S</div><div><h4>Selenium</h4><p>Web application automation testing</p></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">QA</div><div><h4>Core QA & Test Design</h4><div class="tags skill-tags"><span class="tag">Manual Testing</span><span class="tag">Functional Testing</span><span class="tag">Test Case Design</span><span class="tag">Defect Management</span></div></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">UI</div><div><h4>Web & Mobile</h4><div class="tags skill-tags"><span class="tag">Web Testing</span><span class="tag">Mobile Testing</span><span class="tag">End-to-End Testing</span></div></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">API</div><div><h4>API & System Testing</h4><div class="tags skill-tags"><span class="tag">API Testing</span><span class="tag">Backend Testing</span><span class="tag">Integration Testing</span></div></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">R</div><div><h4>Regression & Payments</h4><div class="tags skill-tags"><span class="tag">Regression Testing</span><span class="tag">Payment Gateway Testing</span></div></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">T</div><div><h4>Tools & Automation</h4><div class="tags skill-tags"><span class="tag">Postman</span><span class="tag">Jira</span><span class="tag">Selenium</span><span class="tag">TestNG</span><span class="tag">SQL</span></div></div></div>
+          <div class="glass-card skill-card"><div class="icon-box">AG</div><div><h4>Delivery</h4><div class="tags skill-tags"><span class="tag">Agile / Scrum</span></div></div></div>
         </div></div>
-        <div class="skill-category reveal"><h3>Testing Methodologies</h3><div class="skill-grid">
-          <div class="glass-card skill-card"><div class="icon-box">◎</div><div><h4>Functional Testing</h4><p>Feature and functionality validation</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">T</div><div><h4>Non-Functional Testing</h4><p>Performance and usability testing</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">SD</div><div><h4>SDLC / STLC</h4><p>Development and testing life cycle expertise</p></div></div>
-          <div class="glass-card skill-card"><div class="icon-box">A</div><div><h4>Agile</h4><p>Agile methodology and sprint testing</p></div></div>
+        <div class="skill-category reveal"><h3>Testing Methodologies &amp; QA Approaches</h3><div class="skill-grid methodology-grid">
+          <div class="glass-card skill-card methodology-card"><div class="methodology-head"><div class="icon-box">M</div><h4>Testing Methodologies</h4></div><div class="tags skill-tags"><span class="tag">Black Box Testing</span><span class="tag">Grey Box Testing</span><span class="tag">Manual Testing</span><span class="tag">Functional & Non-Functional Testing</span><span class="tag">Risk-Based Testing</span><span class="tag">Requirement-Based Testing</span><span class="tag">Exploratory Testing</span></div></div>
+          <div class="glass-card skill-card methodology-card"><div class="methodology-head"><div class="icon-box">T</div><h4>Testing Techniques</h4></div><div class="tags skill-tags"><span class="tag">Equivalence Partitioning</span><span class="tag">Boundary Value Analysis</span><span class="tag">Decision Table Testing</span><span class="tag">State Transition Testing</span><span class="tag">Use Case Testing</span><span class="tag">Error Guessing</span><span class="tag">Positive & Negative Testing</span></div></div>
+          <div class="glass-card skill-card methodology-card"><div class="methodology-head"><div class="icon-box">L</div><h4>Testing Levels</h4></div><div class="tags skill-tags"><span class="tag">Unit Testing</span><span class="tag">Integration Testing</span><span class="tag">System Testing</span><span class="tag">Acceptance Testing</span><span class="tag">User Acceptance Testing (UAT)</span></div></div>
+          <div class="glass-card skill-card methodology-card"><div class="methodology-head"><div class="icon-box">E2E</div><h4>Testing Approaches</h4></div><div class="tags skill-tags"><span class="tag">Smoke Testing</span><span class="tag">Sanity Testing</span><span class="tag">Regression Testing</span><span class="tag">Retesting</span><span class="tag">End-to-End Testing</span><span class="tag">Ad-hoc Testing</span><span class="tag">Compatibility Testing</span><span class="tag">Responsive Testing</span><span class="tag">Cross-Browser Testing</span><span class="tag">Risk-Based Testing</span></div></div>
+          <div class="glass-card skill-card methodology-card"><div class="methodology-head"><div class="icon-box">DEV</div><h4>Development Methodologies</h4></div><div class="tags skill-tags"><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Waterfall</span><span class="tag">Iterative & Incremental Development</span><span class="tag">Shift-Left Testing</span><span class="tag">Continuous Testing</span></div></div>
         </div></div>
         <div class="glass-card card-pad summary-card reveal"><h3>Why Choose My QA Services?</h3><p>With a comprehensive blend of technical expertise and soft skills, I ensure thorough testing coverage from requirements analysis to final delivery across healthcare, education, HR, and mobile applications.</p></div>
       </div>
@@ -135,28 +223,129 @@
       <div class="container">
         <div class="section-heading reveal"><h2>Services <span class="hero-text">Offered</span></h2><p>Comprehensive quality assurance and technical support services tailored to your needs</p></div>
         <div class="services-grid">
-          <div class="glass-card service-card featured reveal"><div class="service-head"><div class="icon-box">T</div><div><h3>Software Quality Assurance</h3><p>Manual & Automation Testing</p></div></div><p>Comprehensive testing services ensuring software meets the highest quality standards through manual and automated approaches.</p><h4>What's Included:</h4><ul><li>Functional & non-functional testing</li><li>Test case design and execution</li><li>Bug identification and reporting</li><li>Regression testing</li><li>User acceptance testing</li><li>Performance testing</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
-          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box">⚙</div><div><h3>Test Automation</h3><p>Selenium & TestNG</p></div></div><p>Efficient test automation solutions using industry-standard tools to reduce manual effort and increase coverage.</p><h4>What's Included:</h4><ul><li>Selenium WebDriver scripts</li><li>TestNG framework</li><li>API test automation</li><li>CI/CD integration</li><li>Cross-browser testing</li><li>Maintenance and support</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
-          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box">H</div><div><h3>Hardware & Networking</h3><p>Technical Support</p></div></div><p>Hardware and networking support to ensure infrastructure supports optimal software performance.</p><h4>What's Included:</h4><ul><li>Hardware troubleshooting</li><li>Network configuration</li><li>Environment setup</li><li>Performance optimization</li><li>System integration testing</li><li>Technical documentation</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
-          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box">☎</div><div><h3>Support Engineering</h3><p>Client & Technical Support</p></div></div><p>Comprehensive support including client training, technical documentation, and ongoing assistance.</p><h4>What's Included:</h4><ul><li>Client training sessions</li><li>Technical documentation</li><li>Issue resolution</li><li>System maintenance</li><li>User support</li><li>Knowledge transfer</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
+          <div class="glass-card service-card featured reveal"><div class="service-head"><div class="icon-box"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3.5h6M8 10l1.5 1.5L12 9m2 2h2m-8 5 1.5 1.5L12 15m2 1h2"></path></svg></div><div><h3>Software Quality Assurance</h3><p>Manual & Automation Testing</p></div></div><p>Comprehensive testing services ensuring software meets the highest quality standards through manual and automated approaches.</p><h4>What's Included:</h4><ul><li>Functional & non-functional testing</li><li>Test case design and execution</li><li>Bug identification and reporting</li><li>Regression testing</li><li>User acceptance testing</li><li>Performance testing</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
+          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"></path></svg></div><div><h3>Test Automation</h3><p>Selenium & TestNG</p></div></div><p>Efficient test automation solutions using industry-standard tools to reduce manual effort and increase coverage.</p><h4>What's Included:</h4><ul><li>Selenium WebDriver scripts</li><li>TestNG framework</li><li>API test automation</li><li>CI/CD integration</li><li>Cross-browser testing</li><li>Maintenance and support</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
+          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect><path d="M7 7.5h.01M7 17.5h.01M11 7.5h6m-6 10h6"></path></svg></div><div><h3>Hardware & Networking</h3><p>Technical Support</p></div></div><p>Hardware and networking support to ensure infrastructure supports optimal software performance.</p><h4>What's Included:</h4><ul><li>Hardware troubleshooting</li><li>Network configuration</li><li>Environment setup</li><li>Performance optimization</li><li>System integration testing</li><li>Technical documentation</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
+          <div class="glass-card service-card reveal"><div class="service-head"><div class="icon-box"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"></path><rect x="3" y="12" width="4" height="7" rx="2"></rect><rect x="17" y="12" width="4" height="7" rx="2"></rect><path d="M17 19a4 4 0 0 1-4 3h-2"></path></svg></div><div><h3>Support Engineering</h3><p>Client & Technical Support</p></div></div><p>Comprehensive support including client training, technical documentation, and ongoing assistance.</p><h4>What's Included:</h4><ul><li>Client training sessions</li><li>Technical documentation</li><li>Issue resolution</li><li>System maintenance</li><li>User support</li><li>Knowledge transfer</li></ul><a class="btn btn-outline" href="#contact">Get Started</a></div>
         </div>
         <div class="glass-card cta-card reveal"><h3>Ready to Enhance Your Software Quality?</h3><p>Let's discuss how my quality assurance expertise can help ensure reliability, performance, and user satisfaction.</p><a class="btn btn-primary" href="#contact">Start Your Project</a></div>
       </div>
     </section>
 
     <section class="section" id="portfolio">
-      <div class="container"><div class="section-heading reveal"><h2>Project <span class="hero-text">Portfolio</span></h2><p>Quality Assurance Projects Across Various Domains</p></div>
+      <div class="container"><div class="section-heading reveal"><h2>Project <span class="hero-text">Portfolio</span></h2><p>Current and previous QA projects across event technology, web platforms, healthcare, HR, finance, and more</p></div>
+        <h3 class="portfolio-group-heading">Current &amp; Recent Projects</h3>
         <div class="portfolio-grid">
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">B</div><span class="category">Management System</span></div><h3>Rent Furniture</h3><p>Furniture management with inventory tracking, customer management, and automated billing.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Manual</span><span class="tag">Database</span><span class="tag">UI/UX</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">HR</div><span class="category">HR Management</span></div><h3>Eva Portal</h3><p>Employee management for staff records, attendance, performance, and payroll integration.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">System</span><span class="tag">Integration</span><span class="tag">Security</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">T</div><span class="category">Mobile App</span></div><h3>Talento</h3><p>Cross-platform talent management application for recruitment and interview scheduling.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Mobile</span><span class="tag">Android</span><span class="tag">API</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">P</div><span class="category">Collaboration</span></div><h3>Project Share</h3><p>Platform for skill and project management, knowledge sharing, and resource tracking.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">UAT</span><span class="tag">Accessibility</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">$</div><span class="category">FinTech</span></div><h3>Digital Wallet Transaction</h3><p>Secure multi-currency wallet supporting exchanges, payments, and financial reporting.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Security</span><span class="tag">Payment</span><span class="tag">Load</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">C</div><span class="category">Healthcare</span></div><h3>Clinical Vista</h3><p>Hospital management system for patient records, appointments, and medical billing.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Healthcare</span><span class="tag">Data</span><span class="tag">Workflow</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">S</div><span class="category">Maritime Software</span></div><h3>Trans Ocean & Trans Wave</h3><p>Maritime service application for requests, scheduling, tracking, and reporting.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">UAT</span></div><a class="learn" href="#contact">Learn More →</a></div>
-          <div class="glass-card project-card reveal"><div class="project-top"><div class="project-icon">H</div><span class="category">HR Management</span></div><h3>HRMS</h3><p>Web-based system for onboarding, payroll, leave, attendance, and performance.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">System</span><span class="tag">SQL</span><span class="tag">Agile</span></div><a class="learn" href="#contact">Learn More →</a></div>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-event"></use></svg></div><span class="category">Event Technology</span></div>
+            <h3>GITEX GLOBAL</h3>
+            <p>Quality assurance across connected platforms for registration, ticketing, visitor and exhibitor services, CRM, meetings, and event administration.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">Registration</span><span class="tag">Ticketing</span><span class="tag">CRM</span><span class="tag">Meetings</span><span class="tag">Mobile</span><span class="tag">Reporting</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#gitex-global">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-exhibition"></use></svg></div><span class="category">Exhibition</span></div>
+            <h3>Al Ain International Hunting &amp; Equestrian Exhibition (AAIHEX) 2026</h3>
+            <p>End-to-end QA for the event ecosystem, including ticket management, payments, POS, financial dashboards, reporting, and mobile applications.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Frontend</span><span class="tag">Backend</span><span class="tag">Tickets</span><span class="tag">Payments</span><span class="tag">POS</span><span class="tag">Dashboards</span><span class="tag">Reporting</span><span class="tag">Mobile</span></div>
+            <a class="learn" href="project-details.html#aaihex-2026">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-factory"></use></svg></div><span class="category">Food &amp; Manufacturing</span></div>
+            <h3>Saudi Food Show &amp; Saudi Food Manufacturing</h3>
+            <p>Led QA across two concurrent events, from online registration and payments to mobile apps, APIs, exhibitor tools, and onsite operations.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Mobile</span><span class="tag">API</span><span class="tag">Payments SAR/USD</span><span class="tag">Meetings</span><span class="tag">Kiosk</span><span class="tag">Fastrack</span><span class="tag">Registration Desk</span><span class="tag">Badge Printing</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#saudi-food-shows">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-calendar"></use></svg></div><span class="category">Multi-Event Platform</span></div>
+            <h3>ISM / PLME / GFM / GFH 2026</h3>
+            <p>Led testing across microsites, visitor portals, mobile apps, APIs, kiosks, backend administration, and onsite registration. Registration was free, with no payment gateway.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Microsites</span><span class="tag">Visitor Portal</span><span class="tag">Mobile</span><span class="tag">API</span><span class="tag">Self Registration</span><span class="tag">Fastrack</span><span class="tag">Registration Desk</span><span class="tag">QR/Barcode</span><span class="tag">Badge Printing</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#ism-platforms-2026">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-clipboard"></use></svg></div><span class="category">Event Registration</span></div>
+            <h3>STOT Saudi 2026 – STOTME 2026</h3>
+            <p>Led QA for the event microsite, delegate registration, backend processes, and credential validation—from first visit through badge generation.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Website</span><span class="tag">Registration</span><span class="tag">Backend</span><span class="tag">Business Logic</span><span class="tag">Security</span><span class="tag">Badge</span><span class="tag">QR/Barcode</span><span class="tag">Regression</span><span class="tag">End-to-End</span></div>
+            <a class="learn" href="project-details.html#stot-saudi-2026">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-browser"></use></svg></div><span class="category">Bilingual Web</span></div>
+            <h3>MBUZZ Website &amp; Backend</h3>
+            <p>Comprehensive website and backend QA focused on English and Arabic consistency, responsive behavior, functionality, and user experience.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">English &amp; Arabic</span><span class="tag">Responsive</span><span class="tag">Functional</span><span class="tag">UI Consistency</span><span class="tag">Regression</span></div>
+            <a class="learn" href="project-details.html#mbuzz-website-backend">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-event"></use></svg></div><span class="category">Event Technology</span></div>
+            <h3>GITEX Nigeria 2026 – EventXpro</h3>
+            <p>QA for EventXpro event workflows spanning visitor registration, ticketing, exhibitors, CRM, meetings, mobile, and onsite operations.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">Registration</span><span class="tag">Ticketing</span><span class="tag">Exhibitors</span><span class="tag">CRM</span><span class="tag">Meetings</span><span class="tag">Mobile</span><span class="tag">Payments</span><span class="tag">Kiosks</span><span class="tag">Reporting</span></div>
+            <a class="learn" href="project-details.html#gitex-nigeria-2026">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-event"></use></svg></div><span class="category">Event Technology</span></div>
+            <h3>GITEX AI EVERYTHING KENYA</h3>
+            <p>QA across event registration, visitor and exhibitor services, mobile apps, and onsite workflows, following the testing scope used across GITEX projects.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">Registration</span><span class="tag">Ticketing</span><span class="tag">CRM</span><span class="tag">Meetings</span><span class="tag">Mobile</span><span class="tag">Kiosks</span><span class="tag">Reporting</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#gitex-ai-everything-kenya">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-event"></use></svg></div><span class="category">Event Technology</span></div>
+            <h3>GITEX FUTURE HEALTH AFRICA</h3>
+            <p>QA for event technology workflows covering registration, ticketing, visitor and exhibitor services, mobile apps, and onsite operations.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">Registration</span><span class="tag">Ticketing</span><span class="tag">CRM</span><span class="tag">Meetings</span><span class="tag">Mobile</span><span class="tag">Kiosks</span><span class="tag">Reporting</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#gitex-future-health-africa">View project details →</a>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-event"></use></svg></div><span class="category">Event Technology</span></div>
+            <h3>GITEX AI Kazakhstan</h3>
+            <p>QA across event registration, ticketing, connected event platforms, mobile apps, and onsite workflows, consistent with other GITEX projects.</p>
+            <h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">Backend</span><span class="tag">Registration</span><span class="tag">Ticketing</span><span class="tag">CRM</span><span class="tag">Meetings</span><span class="tag">Mobile</span><span class="tag">Kiosks</span><span class="tag">Reporting</span><span class="tag">Integration</span></div>
+            <a class="learn" href="project-details.html#gitex-ai-kazakhstan">View project details →</a>
+          </article>
         </div>
-        <div class="glass-card portfolio-summary reveal"><h3>Diverse Project Experience</h3><p>From healthcare systems to mobile applications and financial platforms, I have tested and ensured quality across diverse domains.</p><div class="portfolio-stats"><div><strong>30+</strong><span>Projects Tested</span></div><div><strong>7</strong><span>Different Domains</span></div><div><strong>100%</strong><span>Quality Delivered</span></div><div><strong>0</strong><span>Critical Bugs in Production</span></div></div></div>
+        <h3 class="portfolio-group-heading">Previous Projects</h3>
+        <div class="portfolio-grid">
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-furniture"></use></svg></div><span class="category">Management System</span></div><h3>Rent Furniture</h3><p>Furniture management with inventory tracking, customer management, and automated billing.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Manual</span><span class="tag">Database</span><span class="tag">UI/UX</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-people"></use></svg></div><span class="category">HR Management</span></div><h3>Eva Portal</h3><p>Employee management for staff records, attendance, performance, and payroll integration.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">System</span><span class="tag">Integration</span><span class="tag">Security</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-mobile"></use></svg></div><span class="category">Mobile App</span></div><h3>Talento</h3><p>Cross-platform talent management application for recruitment and interview scheduling.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Mobile</span><span class="tag">Android</span><span class="tag">API</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-network"></use></svg></div><span class="category">Collaboration</span></div><h3>Project Share</h3><p>Platform for skill and project management, knowledge sharing, and resource tracking.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Web</span><span class="tag">UAT</span><span class="tag">Accessibility</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-wallet"></use></svg></div><span class="category">FinTech</span></div><h3>Digital Wallet Transaction</h3><p>Secure multi-currency wallet supporting exchanges, payments, and financial reporting.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Security</span><span class="tag">Payment</span><span class="tag">Load</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-health"></use></svg></div><span class="category">Healthcare</span></div><h3>Clinical Vista</h3><p>Hospital management system for patient records, appointments, and medical billing.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Healthcare</span><span class="tag">Data</span><span class="tag">Workflow</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-ship"></use></svg></div><span class="category">Maritime Software</span></div><h3>Trans Ocean &amp; Trans Wave</h3><p>Maritime service application for requests, scheduling, tracking, and reporting.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">UAT</span></div><a class="learn" href="#contact">Learn More →</a></article>
+          <article class="glass-card project-card reveal"><div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-people"></use></svg></div><span class="category">HR Management</span></div><h3>HRMS</h3><p>Web-based system for onboarding, payroll, leave, attendance, and performance.</p><h4>Testing Focus:</h4><div class="tags"><span class="tag">System</span><span class="tag">SQL</span><span class="tag">Agile</span></div><a class="learn" href="#contact">Learn More →</a></article>
+        </div>
+        <h3 class="portfolio-group-heading">Mobile Apps Tested</h3>
+        <div class="portfolio-grid mobile-apps-grid">
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-mobile"></use></svg></div><span class="category">GITEX Projects</span></div>
+            <h3>GITEX Event Apps</h3>
+            <p>Mobile app coverage across GITEX GLOBAL, GITEX Nigeria, GITEX AI Everything Kenya, GITEX Future Health Africa, and GITEX AI Kazakhstan where applicable.</p>
+            <h4>Apps Tested:</h4><div class="tags"><span class="tag">Visitor Mobile App · Android &amp; iOS</span><span class="tag">Organiser App</span></div>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-learning"></use></svg></div><span class="category">Mobile Apps</span></div>
+            <h3>Talemia</h3>
+            <p>Trainer and member applications tested on both major mobile platforms.</p>
+            <h4>Apps Tested:</h4><div class="tags"><span class="tag">Trainer App · Android &amp; iOS</span><span class="tag">Member App · Android &amp; iOS</span></div>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-mobile"></use></svg></div><span class="category">AAIHEX 2026</span></div>
+            <h3>AAIHEX Visitor App</h3>
+            <p>Visitor mobile application testing for the Al Ain International Hunting &amp; Equestrian Exhibition.</p>
+            <h4>Apps Tested:</h4><div class="tags"><span class="tag">Visitor Mobile App · Android &amp; iOS</span></div>
+          </article>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><div class="project-icon"><svg class="project-type-icon" aria-hidden="true" focusable="false"><use href="#project-icon-location"></use></svg></div><span class="category">Mobile App</span></div>
+            <h3>Trackify</h3>
+            <p>Mobile application tested across Android and iOS devices.</p>
+            <h4>Apps Tested:</h4><div class="tags"><span class="tag">Mobile App · Android &amp; iOS</span></div>
+          </article>
+        </div>
+        <div class="glass-card portfolio-summary reveal"><h3>Cross-Domain QA Project Experience</h3><p>From global exhibitions and onsite event platforms to healthcare, HR, finance, maritime, and collaboration systems, this portfolio reflects quality assurance across varied products and delivery environments.</p><div class="portfolio-stats"><div><strong>30+</strong><span>Projects Tested</span></div><div><strong>18</strong><span>Featured Projects</span></div><div><strong>100%</strong><span>Quality Delivered</span></div><div><strong>0</strong><span>Critical Bugs in Production</span></div></div></div>
       </div>
     </section>
 
@@ -171,7 +360,7 @@
             </div>
             <div class="glass-card contact-card availability reveal"><h3>Availability</h3><p><span class="status-dot"></span>Available for new projects</p><p>Thiruvananthapuram, Kerala, India</p><p>Open to full-time opportunities and freelance projects. Remote preferred.</p></div>
           </div>
-          <div class="glass-card contact-card reveal"><h3>Send a Message</h3><form id="contactForm"><div class="form-grid"><div class="form-group"><label for="name">Name *</label><input id="name" name="name" required placeholder="Your Name"></div><div class="form-group"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div></div><div class="form-group"><label for="subject">Subject *</label><input id="subject" name="subject" required placeholder="Project Inquiry"></div><div class="form-group"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea></div><button class="btn btn-primary" type="submit" id="submitButton">Send Message ✉</button><div class="form-status" id="formStatus"></div></form></div>
+          <div class="glass-card contact-card reveal"><h3>Send a Message</h3><form id="contactForm"><div class="form-grid"><div class="form-group"><label for="name">Name *</label><input id="name" name="name" required placeholder="Your Name"></div><div class="form-group"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div></div><div class="form-group"><label for="subject">Subject *</label><input id="subject" name="subject" required placeholder="Project Inquiry"></div><div class="form-group"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea></div><button class="btn btn-primary" type="submit" id="submitButton">Send Message ✉</button><div class="form-status" id="formStatus" role="status" aria-live="polite"></div></form></div>
         </div>
         <div class="glass-card cta-card reveal"><h3>Ready to Start Your Project?</h3><p>Let's work together to deliver exceptional user experiences through comprehensive quality assurance.</p><a class="btn btn-primary" href="mailto:asifbr2000@gmail.com?subject=Project%20Inquiry&body=Hi%20Asif%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.">Start the Conversation</a></div>
       </div>

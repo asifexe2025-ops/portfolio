@@ -1,11 +1,15 @@
 const loadingScreen = document.getElementById('loadingScreen');
 const progressBar = document.getElementById('progressBar');
+const progressTrack = document.getElementById('progressTrack');
+const progressValue = document.getElementById('progressValue');
 const progressText = document.getElementById('progressText');
 let progress = 0;
 
 const loadingTimer = setInterval(() => {
   progress += 2;
   progressBar.style.width = progress + '%';
+  progressTrack.setAttribute('aria-valuenow', String(progress));
+  progressValue.textContent = String(progress).padStart(2, '0') + '%';
 
   if (progress < 30) progressText.textContent = 'Initializing...';
   else if (progress < 60) progressText.textContent = 'Loading Portfolio...';
@@ -58,6 +62,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const contactForm = document.getElementById('contactForm');
 const submitButton = document.getElementById('submitButton');
 const formStatus = document.getElementById('formStatus');
+let emailJsInitialized = false;
 
 contactForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -77,21 +82,27 @@ contactForm.addEventListener('submit', async event => {
   };
 
   try {
-    if (!window.emailjs) throw new Error('Email service unavailable');
-    emailjs.init('VhQVnAvHfdfJX0OWm');
-    await emailjs.send('service_9j92j0t', 'template_2zchbti', payload);
+    if (!window.emailjs) throw new Error('EmailJS browser library unavailable');
+    if (!emailJsInitialized) {
+      window.emailjs.init({ publicKey: 'VhQVnAvHfdfJX0OWm' });
+      emailJsInitialized = true;
+    }
+    await window.emailjs.send('service_9j92j0t', 'template_2zchbti', payload);
     formStatus.textContent = 'Message sent successfully!';
     formStatus.style.color = '#4ade80';
     contactForm.reset();
   } catch (error) {
     console.error('Contact form could not send automatically:', error);
+    const errorMessage = error && (error.text || error.message);
     const mailSubject = encodeURIComponent(payload.subject);
     const mailBody = encodeURIComponent(
       `Name: ${payload.from_name}\nEmail: ${payload.from_email}\n\n${payload.message}`
     );
     const mailto = `mailto:asifbr2000@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
-    formStatus.textContent = 'Automatic sending failed. ';
+    formStatus.textContent = errorMessage
+      ? `Automatic sending failed: ${errorMessage}. `
+      : 'Automatic sending failed. ';
     const fallbackLink = document.createElement('a');
     fallbackLink.href = mailto;
     fallbackLink.textContent = 'Open your email app to send this message.';
@@ -126,11 +137,19 @@ if (skillGraph) {
     });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rotationToggle = document.getElementById('graphAutoRotate');
+    const graphZoomOut = document.getElementById('graphZoomOut');
+    const graphZoomIn = document.getElementById('graphZoomIn');
+    const graphZoomValue = document.getElementById('graphZoomValue');
+    const graphReset = document.getElementById('graphReset');
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
     let rotation = 0;
     let tiltRotation = 0.32;
+    let zoomLevel = 1.15;
+    let hasCustomZoom = false;
+    let autoRotate = !reducedMotion;
     let lastFrameTime = 0;
     let animationFrame = null;
     let isVisible = false;
@@ -144,12 +163,52 @@ if (skillGraph) {
     let projectedNodes = [];
     const skillGraphStatus = document.getElementById('skillGraphStatus');
     const skillButtons = document.querySelectorAll('.skills-graph-index [data-skill-index]');
-    const defaultGraphStatus = 'Drag the graph to rotate it, or select a skill node.';
+    const defaultGraphStatus = 'Drag to rotate, select a node for details, or use the graph controls.';
+
+    const getBaseGraphRadius = () => Math.min(width * 0.36, height * 0.37, 240);
+    const getFitZoom = () => {
+      const baseRadius = getBaseGraphRadius();
+      if (!baseRadius) return 1;
+      const perspectiveScale = 1.05;
+      const horizontalMargin = Math.min(58, width * 0.25);
+      const verticalMargin = 24;
+      return Math.max(0.8, Math.min(
+        1.8,
+        (width / 2 - horizontalMargin) / (baseRadius * perspectiveScale),
+        (height / 2 - verticalMargin) / (baseRadius * perspectiveScale)
+      ));
+    };
+
+    const getDefaultZoom = () => {
+      let preferredZoom = 1.15;
+      if (width <= 400) preferredZoom = 0.85;
+      else if (width < 500) preferredZoom = 1;
+      return Math.min(preferredZoom, getMaxZoom());
+    };
+
+    const getMaxZoom = () => {
+      let widthLimit = 1.8;
+      if (width <= 400) widthLimit = 0.95;
+      else if (width < 500) widthLimit = 1.1;
+      else if (width < 760) widthLimit = 1.3;
+      else if (width < 980) widthLimit = 1.5;
+      return Math.max(0.8, Math.min(widthLimit, getFitZoom()));
+    };
+
+    const updateGraphControls = () => {
+      rotationToggle.setAttribute('aria-pressed', String(autoRotate));
+      graphZoomValue.textContent = `${Math.round(zoomLevel * 100)}%`;
+      graphZoomOut.disabled = zoomLevel <= 0.8;
+      graphZoomIn.disabled = zoomLevel >= getMaxZoom();
+    };
+    updateGraphControls();
 
     const resizeSkillGraph = () => {
       const bounds = skillGraph.getBoundingClientRect();
       width = bounds.width;
       height = bounds.height;
+      zoomLevel = hasCustomZoom ? Math.min(zoomLevel, getMaxZoom()) : getDefaultZoom();
+      updateGraphControls();
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       skillGraph.width = Math.round(width * pixelRatio);
       skillGraph.height = Math.round(height * pixelRatio);
@@ -162,7 +221,7 @@ if (skillGraph) {
       context.clearRect(0, 0, width, height);
       const centerX = width / 2;
       const centerY = height / 2;
-      const radius = Math.min(width * 0.36, height * 0.4, 220);
+      const radius = getBaseGraphRadius() * zoomLevel;
       const spin = rotation;
       projectedNodes = nodes.map((node, index) => {
         const x = node.x * Math.cos(spin) - node.z * Math.sin(spin);
@@ -207,7 +266,7 @@ if (skillGraph) {
           const isFront = point.depth > 0.05;
           const isActive = point.index === selectedNodeIndex || point.index === hoveredNodeIndex;
           context.beginPath();
-          context.arc(point.x, point.y, isActive ? 5 : isFront ? 3.2 : 2.3, 0, Math.PI * 2);
+          context.arc(point.x, point.y, isActive ? 6 : isFront ? 4 : 3, 0, Math.PI * 2);
           context.fillStyle = isActive || isFront ? '#c1fa63' : '#84d9b3';
           context.shadowColor = isActive || isFront ? '#c1fa63' : '#84d9b3';
           context.shadowBlur = isActive ? 20 : isFront ? 12 : 4;
@@ -215,13 +274,13 @@ if (skillGraph) {
           context.shadowBlur = 0;
           if (isActive) {
             context.beginPath();
-            context.arc(point.x, point.y, 10, 0, Math.PI * 2);
+            context.arc(point.x, point.y, 12, 0, Math.PI * 2);
             context.strokeStyle = 'rgba(193, 250, 99, 0.65)';
             context.lineWidth = 1;
             context.stroke();
           }
           context.fillStyle = isActive || isFront ? '#f4f4ed' : 'rgba(154, 171, 186, 0.55)';
-          context.font = '9px "JetBrains Mono", monospace';
+          context.font = '10px "JetBrains Mono", monospace';
           context.textAlign = point.x > centerX ? 'left' : 'right';
           context.textBaseline = 'middle';
           context.fillText(point.label, point.x + (point.x > centerX ? 8 : -8), point.y);
@@ -234,7 +293,7 @@ if (skillGraph) {
         const pointerX = event.clientX - bounds.left;
         const pointerY = event.clientY - bounds.top;
         let nearestIndex = -1;
-        let nearestDistance = 24;
+        let nearestDistance = 30;
         projectedNodes.forEach(point => {
           const distance = Math.hypot(point.x - pointerX, point.y - pointerY);
           if (distance < nearestDistance) {
@@ -255,6 +314,47 @@ if (skillGraph) {
           : `Selected skill: ${labels[selectedNodeIndex]}. Drag the graph to rotate it.`;
         drawSkillGraph();
     };
+
+    rotationToggle.addEventListener('click', () => {
+        autoRotate = !autoRotate;
+        updateGraphControls();
+        if (autoRotate) {
+          skillGraphStatus.textContent = 'Auto-rotation resumed. Drag to rotate or select a skill.';
+          startSkillGraph();
+        } else {
+          if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+          skillGraphStatus.textContent = 'Auto-rotation paused. Drag to rotate or select a skill.';
+          drawSkillGraph();
+        }
+    });
+
+    graphZoomOut.addEventListener('click', () => {
+        hasCustomZoom = true;
+        zoomLevel = Math.max(0.8, Math.round((zoomLevel - 0.1) * 10) / 10);
+        updateGraphControls();
+        drawSkillGraph();
+    });
+
+    graphZoomIn.addEventListener('click', () => {
+        hasCustomZoom = true;
+        zoomLevel = Math.min(getMaxZoom(), Math.round((zoomLevel + 0.1) * 10) / 10);
+        updateGraphControls();
+        drawSkillGraph();
+    });
+
+    graphReset.addEventListener('click', () => {
+        rotation = 0;
+        tiltRotation = 0.32;
+        hasCustomZoom = false;
+        zoomLevel = getDefaultZoom();
+        selectedNodeIndex = -1;
+        hoveredNodeIndex = -1;
+        skillButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+        skillGraphStatus.textContent = defaultGraphStatus;
+        updateGraphControls();
+        drawSkillGraph();
+    });
 
     skillGraph.addEventListener('pointerdown', event => {
         if (event.button !== 0) return;
@@ -336,7 +436,7 @@ if (skillGraph) {
     });
 
     const animateSkillGraph = timestamp => {
-      if (!isVisible || reducedMotion) {
+      if (!isVisible || !autoRotate) {
         animationFrame = null;
         return;
       }
@@ -347,7 +447,7 @@ if (skillGraph) {
     };
 
     const startSkillGraph = () => {
-      if (isVisible && !reducedMotion && animationFrame === null) {
+      if (isVisible && autoRotate && animationFrame === null) {
         lastFrameTime = 0;
         animationFrame = window.requestAnimationFrame(animateSkillGraph);
       }
@@ -356,8 +456,8 @@ if (skillGraph) {
     const graphVisibilityObserver = new IntersectionObserver(entries => {
       isVisible = entries[0].isIntersecting;
       if (isVisible) {
-        if (reducedMotion) drawSkillGraph();
-        else startSkillGraph();
+        drawSkillGraph();
+        startSkillGraph();
       } else if (animationFrame !== null) {
         window.cancelAnimationFrame(animationFrame);
         animationFrame = null;
