@@ -17,6 +17,15 @@
   <meta name="twitter:title" content="Asif B.R - Sr. Quality Analyst">
   <meta name="twitter:description" content="Professional Sr. Quality Analyst specializing in manual and automated testing, software quality assurance, and technical support.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/asifexe2025-ops/portfolio/main/assets/portfolio-thumbnail.jpg">
+  <script>
+    (() => {
+      const navigationEntry = performance.getEntriesByType('navigation')[0];
+      if (navigationEntry?.type !== 'reload') return;
+
+      history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="visual-effects.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
