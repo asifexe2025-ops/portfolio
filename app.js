@@ -20,6 +20,7 @@ const loadingTimer = setInterval(() => {
 
   if (progress >= 100) {
     clearInterval(loadingTimer);
+    progressBar.classList.add('complete');
     setTimeout(() => loadingScreen.classList.add('hidden'), 500);
   }
 }, 45);
@@ -38,25 +39,151 @@ navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
   menuButton.setAttribute('aria-expanded', 'false');
 }));
 
+const mainContent = document.getElementById('mainContent');
+const projectDetailView = document.getElementById('projectDetailView');
+const projectDetailContent = document.getElementById('projectDetailContent');
+const projectDetailBack = document.getElementById('projectDetailBack');
+const portfolioDocumentTitle = document.title;
+let projectDetailsDocumentPromise = null;
+let projectDetailsReturnScrollY = 0;
+let projectDetailsTrigger = null;
+let pendingPortfolioSectionId = null;
+let projectDetailsNavigationPending = false;
+
+function loadProjectDetailsDocument() {
+  if (!projectDetailsDocumentPromise) {
+    projectDetailsDocumentPromise = fetch('project-details.html')
+      .then(response => {
+        if (!response.ok) throw new Error(`Project details request failed with ${response.status}`);
+        return response.text();
+      })
+      .then(markup => new DOMParser().parseFromString(markup, 'text/html'))
+      .catch(error => {
+        projectDetailsDocumentPromise = null;
+        throw error;
+      });
+  }
+  return projectDetailsDocumentPromise;
+}
+
+async function getProjectDetailArticle(id) {
+  const detailsDocument = await loadProjectDetailsDocument();
+  const article = detailsDocument.getElementById(id);
+  if (!article || !article.classList.contains('project-detail')) {
+    throw new Error(`Project details not found for "${id}"`);
+  }
+  return article;
+}
+
+function showProjectDetail(article, returnScrollY) {
+  projectDetailsReturnScrollY = returnScrollY;
+  const project = article.cloneNode(true);
+  project.classList.add('reveal');
+  projectDetailContent.replaceChildren(project);
+  mainContent.classList.add('project-detail-active');
+  document.body.classList.add('project-detail-active');
+  document.title = `${article.querySelector('h1').textContent.trim()} | Project Details | Asif B.R`;
+  window.scrollTo(0, 0);
+  window.dispatchEvent(new CustomEvent('portfolio:contentchange', { detail: projectDetailView }));
+  projectDetailBack.focus({ preventScroll: true });
+}
+
+async function openProjectDetail(destination, link) {
+  const id = decodeURIComponent(destination.hash.slice(1));
+  const article = await getProjectDetailArticle(id);
+  const returnScrollY = window.scrollY;
+  const previousState = history.state && typeof history.state === 'object' ? history.state : {};
+  history.pushState({
+    ...previousState,
+    portfolioProjectDetail: { id, returnScrollY }
+  }, '', destination.href);
+  projectDetailsTrigger = link;
+  showProjectDetail(article, returnScrollY);
+}
+
+function restoreProjectDetailFromHistory(detailState) {
+  getProjectDetailArticle(detailState.id)
+    .then(article => {
+      projectDetailsTrigger = projectDetailsTrigger || [...document.querySelectorAll('.project-card a[href]')]
+        .find(link => new URL(link.href, window.location.href).hash.slice(1) === detailState.id);
+      showProjectDetail(article, Number.isFinite(detailState.returnScrollY)
+        ? detailState.returnScrollY
+        : projectDetailsReturnScrollY);
+    })
+    .catch(error => {
+      console.error('Project details could not be restored in place:', error);
+      window.location.assign(window.location.href);
+    });
+}
+
+function closeProjectDetail() {
+  if (!mainContent.classList.contains('project-detail-active')) return;
+
+  window.dispatchEvent(new CustomEvent('portfolio:contentremove', { detail: projectDetailContent }));
+  mainContent.classList.remove('project-detail-active');
+  document.body.classList.remove('project-detail-active');
+  projectDetailContent.replaceChildren();
+  document.title = portfolioDocumentTitle;
+
+  const targetId = pendingPortfolioSectionId;
+  pendingPortfolioSectionId = null;
+  const returnScrollY = projectDetailsReturnScrollY;
+  window.requestAnimationFrame(() => {
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo(0, returnScrollY);
+    window.dispatchEvent(new CustomEvent('portfolio:contentchange', { detail: mainContent }));
+  });
+
+  if (projectDetailsTrigger) projectDetailsTrigger.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', event => {
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (!link || link.target || link.hasAttribute('download')) return;
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const destination = new URL(link.href, window.location.href);
+  const detailsPath = new URL('project-details.html', window.location.href).pathname;
+  if (destination.origin !== window.location.origin || destination.pathname !== detailsPath || !destination.hash) return;
+
+  event.preventDefault();
+  if (projectDetailsNavigationPending) return;
+  projectDetailsNavigationPending = true;
+  openProjectDetail(destination, link)
+    .catch(error => {
+      console.error('Project details could not be loaded in place; opening the details page instead:', error);
+      window.location.assign(destination.href);
+    })
+    .finally(() => {
+      projectDetailsNavigationPending = false;
+    });
+});
+
+projectDetailBack.addEventListener('click', () => history.back());
+window.addEventListener('popstate', event => {
+  const detailState = event.state && event.state.portfolioProjectDetail;
+  if (detailState && detailState.id) {
+    restoreProjectDetailFromHistory(detailState);
+    return;
+  }
+  closeProjectDetail();
+});
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
     const target = document.querySelector(link.getAttribute('href'));
     if (target) {
       event.preventDefault();
+      if (mainContent.classList.contains('project-detail-active') && !projectDetailView.contains(target)) {
+        pendingPortfolioSectionId = target.id;
+        history.back();
+        return;
+      }
       target.scrollIntoView({ behavior: 'smooth' });
     }
   });
 });
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
