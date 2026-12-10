@@ -11,10 +11,11 @@ const loadingTimer = setInterval(() => {
   progressTrack.setAttribute('aria-valuenow', String(progress));
   progressValue.textContent = String(progress).padStart(2, '0') + '%';
 
-  if (progress < 30) progressText.textContent = 'Initializing...';
-  else if (progress < 60) progressText.textContent = 'Loading Portfolio...';
-  else if (progress < 90) progressText.textContent = 'Preparing Experience...';
-  else if (progress < 100) progressText.textContent = 'Almost Ready...';
+  if (progress < 20) progressText.textContent = 'Initializing QA Workspace...';
+  else if (progress < 40) progressText.textContent = 'Loading Portfolio Assets...';
+  else if (progress < 60) progressText.textContent = 'Checking Responsive Layouts...';
+  else if (progress < 80) progressText.textContent = 'Validating Test Flows...';
+  else if (progress < 100) progressText.textContent = 'Preparing Experience...';
   else progressText.textContent = 'Welcome!';
 
   if (progress >= 100) {
