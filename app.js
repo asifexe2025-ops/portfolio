@@ -1,27 +1,74 @@
 const loadingScreen = document.getElementById('loadingScreen');
-const progressBar = document.getElementById('progressBar');
 const progressTrack = document.getElementById('progressTrack');
+const progressRing = document.getElementById('progressRing');
 const progressValue = document.getElementById('progressValue');
 const progressText = document.getElementById('progressText');
+const loaderState = document.getElementById('loaderState');
+const loaderPercent = document.getElementById('loaderPercent');
+const heroCopyBlock = document.querySelector('.hero-copy-block');
+const profileCard = document.querySelector('.profile-card');
+const profileBadges = [...document.querySelectorAll('.profile-wrap .floating-badge')];
 let progress = 0;
+
+function startHeroOpening() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (heroCopyBlock) heroCopyBlock.classList.add('is-opening');
+  if (!profileCard) return;
+
+  const finishOpening = event => {
+    if (event.target !== profileCard || event.animationName !== 'profile-card-opening') return;
+    profileCard.removeEventListener('animationend', finishOpening);
+    profileCard.classList.remove('is-opening');
+    profileCard.classList.add('is-floating');
+    profileBadges.forEach(badge => {
+      badge.classList.remove('is-opening');
+      badge.classList.add('is-floating');
+      badge.style.removeProperty('--intro-delay');
+    });
+  };
+
+  profileCard.addEventListener('animationend', finishOpening);
+  profileCard.classList.add('is-opening');
+  profileBadges.forEach((badge, index) => {
+    badge.style.setProperty('--intro-delay', `${index * 130}ms`);
+    badge.classList.add('is-opening');
+  });
+}
 
 const loadingTimer = setInterval(() => {
   progress += 2;
-  progressBar.style.width = progress + '%';
+  progressRing.style.strokeDashoffset = String(389.56 * (1 - progress / 100));
   progressTrack.setAttribute('aria-valuenow', String(progress));
-  progressValue.textContent = String(progress).padStart(2, '0') + '%';
+  const formattedProgress = String(progress).padStart(2, '0') + '%';
+  progressValue.textContent = formattedProgress;
+  loaderPercent.textContent = formattedProgress;
 
-  if (progress < 20) progressText.textContent = 'Initializing QA Workspace...';
-  else if (progress < 40) progressText.textContent = 'Loading Portfolio Assets...';
-  else if (progress < 60) progressText.textContent = 'Checking Responsive Layouts...';
-  else if (progress < 80) progressText.textContent = 'Validating Test Flows...';
-  else if (progress < 100) progressText.textContent = 'Preparing Experience...';
-  else progressText.textContent = 'Welcome!';
+  if (progress < 20) {
+    loaderState.textContent = 'INITIALIZING';
+    progressText.textContent = 'Initializing QA workspace...';
+  } else if (progress < 40) {
+    loaderState.textContent = 'LOADING ASSETS';
+    progressText.textContent = 'Loading portfolio assets...';
+  } else if (progress < 60) {
+    loaderState.textContent = 'RESPONSIVE CHECK';
+    progressText.textContent = 'Checking responsive layouts...';
+  } else if (progress < 80) {
+    loaderState.textContent = 'VALIDATING';
+    progressText.textContent = 'Validating test flows...';
+  } else if (progress < 100) {
+    loaderState.textContent = 'PREPARING';
+    progressText.textContent = 'Preparing experience...';
+  } else {
+    loaderState.textContent = 'READY';
+    progressText.textContent = 'Welcome!';
+  }
 
   if (progress >= 100) {
     clearInterval(loadingTimer);
-    progressBar.classList.add('complete');
-    setTimeout(() => loadingScreen.classList.add('hidden'), 500);
+    setTimeout(() => {
+      loadingScreen.classList.add('hidden');
+      startHeroOpening();
+    }, 500);
   }
 }, 45);
 
@@ -38,6 +85,43 @@ navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
   menuButton.textContent = '☰';
   menuButton.setAttribute('aria-expanded', 'false');
 }));
+
+const themeSwitcher = document.getElementById('themeSwitcher');
+const themeToggle = document.getElementById('themeToggle');
+const themeOptions = document.getElementById('themeOptions');
+const themeOptionButtons = [...themeOptions.querySelectorAll('[data-accent-theme]')];
+
+themeToggle.addEventListener('click', () => {
+  const isExpanded = themeToggle.getAttribute('aria-expanded') === 'true';
+  themeToggle.setAttribute('aria-expanded', String(!isExpanded));
+  themeOptions.hidden = isExpanded;
+});
+
+themeOptionButtons.forEach(button => button.addEventListener('click', () => {
+  document.documentElement.dataset.accentTheme = button.dataset.accentTheme;
+  themeOptionButtons.forEach(option => {
+    option.setAttribute('aria-pressed', String(option === button));
+  });
+  themeToggle.setAttribute('aria-label', `Choose portfolio color theme. Current theme: ${button.dataset.themeLabel}`);
+  themeToggle.setAttribute('aria-expanded', 'false');
+  themeOptions.hidden = true;
+  themeToggle.focus();
+  window.dispatchEvent(new CustomEvent('portfolio:themechange'));
+}));
+
+document.addEventListener('click', event => {
+  if (event.target instanceof Node && !themeSwitcher.contains(event.target)) {
+    themeToggle.setAttribute('aria-expanded', 'false');
+    themeOptions.hidden = true;
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || themeOptions.hidden) return;
+  themeToggle.setAttribute('aria-expanded', 'false');
+  themeOptions.hidden = true;
+  themeToggle.focus();
+});
 
 const mainContent = document.getElementById('mainContent');
 const projectDetailView = document.getElementById('projectDetailView');
@@ -246,6 +330,15 @@ const skillGraph = document.getElementById('skillGraph');
 if (skillGraph) {
   const context = skillGraph.getContext('2d');
   if (context) {
+    const readGraphRgb = property => {
+      const channels = getComputedStyle(document.documentElement).getPropertyValue(property).trim().split(/\s+/);
+      if (channels.length !== 3 || channels.some(channel => !/^\d+$/.test(channel))) {
+        throw new Error(`Invalid graph color in ${property}`);
+      }
+      return channels.join(', ');
+    };
+    let graphPrimaryRgb = readGraphRgb('--primary-rgb');
+    let graphSecondaryRgb = readGraphRgb('--secondary-rgb');
     const labels = [
       'Manual QA', 'Selenium', 'TestNG', 'API Testing', 'SQL', 'Java',
       'Functional', 'Agile', 'SDLC / STLC', 'Regression', 'UAT', 'Performance'
@@ -365,7 +458,7 @@ if (skillGraph) {
       });
 
       context.save();
-      context.strokeStyle = 'rgba(193, 250, 99, 0.12)';
+      context.strokeStyle = `rgba(${graphPrimaryRgb}, 0.12)`;
       context.lineWidth = 1;
       context.beginPath();
       context.ellipse(centerX, centerY, radius * 1.02, radius * 0.42, 0, 0, Math.PI * 2);
@@ -381,7 +474,7 @@ if (skillGraph) {
         context.beginPath();
         context.moveTo(first.x, first.y);
         context.lineTo(second.x, second.y);
-        context.strokeStyle = `rgba(132, 217, 179, ${0.08 + ((depth + 1) / 2) * 0.3})`;
+        context.strokeStyle = `rgba(${graphSecondaryRgb}, ${0.08 + ((depth + 1) / 2) * 0.3})`;
         context.stroke();
       });
 
@@ -393,15 +486,15 @@ if (skillGraph) {
           const isActive = point.index === selectedNodeIndex || point.index === hoveredNodeIndex;
           context.beginPath();
           context.arc(point.x, point.y, isActive ? 6 : isFront ? 4 : 3, 0, Math.PI * 2);
-          context.fillStyle = isActive || isFront ? '#c1fa63' : '#84d9b3';
-          context.shadowColor = isActive || isFront ? '#c1fa63' : '#84d9b3';
+          context.fillStyle = `rgb(${isActive || isFront ? graphPrimaryRgb : graphSecondaryRgb})`;
+          context.shadowColor = `rgb(${isActive || isFront ? graphPrimaryRgb : graphSecondaryRgb})`;
           context.shadowBlur = isActive ? 20 : isFront ? 12 : 4;
           context.fill();
           context.shadowBlur = 0;
           if (isActive) {
             context.beginPath();
             context.arc(point.x, point.y, 12, 0, Math.PI * 2);
-            context.strokeStyle = 'rgba(193, 250, 99, 0.65)';
+            context.strokeStyle = `rgba(${graphPrimaryRgb}, 0.65)`;
             context.lineWidth = 1;
             context.stroke();
           }
@@ -413,6 +506,12 @@ if (skillGraph) {
         });
       context.restore();
     };
+
+    window.addEventListener('portfolio:themechange', () => {
+      graphPrimaryRgb = readGraphRgb('--primary-rgb');
+      graphSecondaryRgb = readGraphRgb('--secondary-rgb');
+      drawSkillGraph();
+    });
 
     const nearestSkillNode = event => {
         const bounds = skillGraph.getBoundingClientRect();

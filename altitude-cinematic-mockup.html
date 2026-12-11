@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en" data-theme="lime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131e">
+  <title>Altitude Motion Concept — Asif B.R.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071421;
+      --panel: #0b1c2a;
+      --panel-raised: #11283a;
+      --line: rgb(35 57 77 / 74%);
+      --text: #f4f4ed;
+      --muted: #9aabba;
+      --accent: #c1fa63;
+      --accent-rgb: 193 250 99;
+      --accent-ink: #14200f;
+      --warm: #84d9b3;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+    html[data-theme="mint"] { --accent: #84d9b3; --accent-rgb: 132 217 179; --accent-ink: #0b2018; --warm: #c1fa63; }
+    html[data-theme="sky"] { --accent: #8bd3f4; --accent-rgb: 139 211 244; --accent-ink: #071722; --warm: #c1fa63; }
+    html[data-theme="amber"] { --accent: #f5bd66; --accent-rgb: 245 189 102; --accent-ink: #281d0b; --warm: #c1fa63; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 74% 8%, rgb(var(--accent-rgb) / 9%), transparent 34rem),
+        var(--bg);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: linear-gradient(rgb(var(--accent-rgb) / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--accent-rgb) / 3%) 1px, transparent 1px);
+      background-size: 54px 54px;
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .scroll-progress { position: fixed; z-index: 30; inset: 0 0 auto; height: 3px; pointer-events: none; }
+    .scroll-progress span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--warm), var(--accent)); box-shadow: 0 0 14px rgb(var(--accent-rgb) / 55%); }
+    .header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgb(9 19 30 / 78%);
+      backdrop-filter: blur(18px);
+    }
+    .nav { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+    .brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid rgb(var(--accent-rgb) / 42%); border-radius: 12px; color: var(--accent); background: rgb(var(--accent-rgb) / 8%); font-size: 11px; }
+    .brand-mark svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .brand small { display: block; color: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: .18em; }
+    .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 29px); color: #c1cdd4; font-size: 11px; }
+    .links a { transition: color .2s ease; }
+    .links a:hover { color: var(--accent); }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .contact-link { padding: 9px 13px; border: 1px solid rgb(var(--accent-rgb) / 40%); border-radius: 7px; color: var(--accent); font-size: 10px; white-space: nowrap; }
+
+    .palette { position: relative; }
+    .palette-toggle { display: flex; min-height: 38px; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #101e2b; cursor: pointer; font-size: 10px; }
+    .palette-toggle:hover, .palette-toggle[aria-expanded="true"] { border-color: rgb(var(--accent-rgb) / 65%); }
+    .palette-dot { width: 12px; height: 12px; border: 2px solid #fff9; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgb(var(--accent-rgb) / 55%); }
+    .palette-panel { position: absolute; top: calc(100% + 12px); right: 0; width: 224px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #101e2b; box-shadow: 0 18px 48px #0008; }
+    .palette-panel[hidden] { display: none; }
+    .palette-title { margin: 0 0 10px; color: var(--muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .swatch { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid transparent; border-radius: 7px; background: #ffffff08; cursor: pointer; text-align: left; font-size: 10px; }
+    .swatch[aria-pressed="true"] { border-color: rgb(var(--accent-rgb) / 60%); background: rgb(var(--accent-rgb) / 8%); }
+    .swatch i { width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); }
+    .menu-toggle { display: none; width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 8px; background: #101e2b; cursor: pointer; }
+
+    .flight-track { position: relative; height: 285vh; }
+    .flight-sticky { position: sticky; top: 76px; display: grid; height: calc(100svh - 76px); min-height: 610px; align-items: center; overflow: hidden; isolation: isolate; }
+    .flight-sticky::before { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 77% 43%, rgb(var(--accent-rgb) / 12%), transparent 43%), linear-gradient(180deg, #071421 0%, #091a28 56%, #071421 100%); content: ""; }
+    .flight-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 30px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgb(var(--accent-rgb) / 80%); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .flight-copy h1 { max-width: 610px; margin: 20px 0 19px; font-size: clamp(47px, 6.4vw, 78px); line-height: .96; letter-spacing: -.075em; }
+    .flight-copy h1 span { display: block; color: var(--accent); }
+    .flight-intro { max-width: 480px; color: #b0bec7; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 10px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 7px; font-size: 10px; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); border-color: rgb(var(--accent-rgb) / 65%); }
+    .button-primary { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); font-weight: 700; }
+    .hero-meta { display: flex; align-items: center; gap: 9px; margin-top: 23px; color: var(--muted); font-size: 10px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #8be0b3; box-shadow: 0 0 12px #8be0b388; }
+    .scene { position: relative; min-height: min(590px, calc(100svh - 130px)); perspective: 1000px; transform-style: preserve-3d; isolation: isolate; }
+    .scene-sky { position: absolute; z-index: 0; inset: 2% 1% 0; overflow: hidden; clip-path: polygon(0 7%, 9% 0, 100% 0, 100% 88%, 91% 100%, 0 100%); border: 1px solid rgb(var(--accent-rgb) / 17%); background: radial-gradient(ellipse at 50% 34%, rgb(var(--accent-rgb) / 20%), transparent 42%), linear-gradient(180deg, #203b4d 0%, #112a3b 48%, #0b1c2a 100%); box-shadow: inset 0 0 90px #050d1580, 0 35px 100px #0005; }
+    .scene-sky::before { position: absolute; inset: 0; background-image: radial-gradient(#ffffffad .7px, transparent .9px); background-size: 49px 49px; mask-image: linear-gradient(#000 0%, transparent 58%); opacity: .35; content: ""; }
+    .scene-world { position: absolute; z-index: 1; inset: 2% 1% 0; transform: rotateY(var(--scene-y, 0deg)) rotateX(var(--scene-x, 0deg)); transform-style: preserve-3d; }
+    .sun { position: absolute; top: 12%; left: 50%; width: 170px; aspect-ratio: 1; transform: translateX(-50%) translateZ(-70px); border-radius: 50%; background: radial-gradient(circle, #fff8cc 0 3%, var(--warm) 9%, rgb(var(--accent-rgb) / 48%) 32%, transparent 72%); filter: blur(2px); opacity: .9; }
+    .horizon-ring { position: absolute; top: 27%; left: 50%; width: 88%; aspect-ratio: 1.75; transform: translateX(-50%) rotateX(72deg) translateZ(-20px); border: 1px solid rgb(var(--accent-rgb) / 35%); border-radius: 50%; box-shadow: 0 0 50px rgb(var(--accent-rgb) / 12%); }
+    .horizon-ring::after { position: absolute; inset: 16%; border: 1px solid rgb(var(--warm) / 32%); border-radius: 50%; content: ""; }
+    .ridge { position: absolute; right: -5%; bottom: -3%; left: -5%; height: 55%; transform: translate3d(0, var(--ridge-shift, 0px), var(--ridge-depth, 0px)); clip-path: polygon(0 60%, 10% 47%, 19% 61%, 31% 31%, 42% 56%, 55% 22%, 69% 59%, 81% 37%, 91% 61%, 100% 44%, 100% 100%, 0 100%); background: linear-gradient(160deg, rgb(var(--accent-rgb) / 13%), #10212d 55%, #071421); }
+    .ridge-back { bottom: 14%; height: 43%; transform: translate3d(0, var(--ridge-back-shift, 0px), -130px) scaleX(1.12); opacity: .7; filter: blur(1px); background: linear-gradient(180deg, rgb(var(--warm) / 18%), #152e3d 58%, #101e2b); }
+    .ridge-front { height: 38%; transform: translate3d(0, var(--ridge-shift, 0px), 90px); opacity: .92; background: linear-gradient(155deg, #1a3444, #0b1722 78%); }
+    .scene-cloud { position: absolute; width: 180px; height: 42px; border: 1px solid #ffffff0f; border-radius: 50%; background: linear-gradient(180deg, #cad8df24, #a4b8c30a); filter: blur(1px); }
+    .scene-cloud::before, .scene-cloud::after { position: absolute; bottom: 8px; border-radius: 50%; background: inherit; content: ""; }
+    .scene-cloud::before { left: 26px; width: 79px; height: 65px; }
+    .scene-cloud::after { right: 23px; width: 67px; height: 54px; }
+    .cloud-one { top: 51%; left: -4%; transform: translate3d(var(--cloud-one-x, 0px), var(--cloud-one-y, 0px), -110px) scale(.9); opacity: .6; }
+    .cloud-two { top: 59%; right: -10%; transform: translate3d(var(--cloud-two-x, 0px), var(--cloud-two-y, 0px), 50px) scale(1.25); opacity: .42; }
+    .cloud-three { top: 69%; left: 24%; transform: translate3d(var(--cloud-three-x, 0px), var(--cloud-three-y, 0px), 140px) scale(1.55); opacity: .32; }
+    .portrait-card { position: absolute; z-index: 5; top: 18%; left: 38%; width: clamp(190px, 25vw, 250px); aspect-ratio: .78; overflow: hidden; transform: translate(-50%, 0) translateZ(80px) rotateY(-8deg) rotateX(2deg); transform-style: preserve-3d; border: 1px solid rgb(var(--accent-rgb) / 58%); border-radius: 0; background: #152633; box-shadow: 18px 26px 65px #0008, 0 0 36px rgb(var(--accent-rgb) / 12%); animation: portrait-float 8s ease-in-out infinite; }
+    .portrait-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 27%; }
+    .orbit { position: absolute; z-index: 2; top: 36%; left: 50%; width: 118%; height: 28%; transform: translateX(-50%) rotateX(69deg) rotateZ(-14deg); border: 1px solid rgb(var(--accent-rgb) / 54%); border-radius: 50%; box-shadow: 0 0 24px rgb(var(--accent-rgb) / 10%); }
+    .orbit::before { position: absolute; top: -5px; left: 20%; width: 9px; height: 9px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 16px var(--warm); content: ""; }
+    .qa-cube-wrap { position: absolute; z-index: 6; top: 51%; left: 83%; width: 104px; height: 104px; transform: translate(-50%, -50%) translate3d(var(--cube-x, 0px), var(--cube-y, 0px), var(--cube-z, 150px)); transform-style: preserve-3d; }
+    .qa-cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: cube-turn 18s linear infinite; }
+    .cube-face { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid rgb(var(--accent-rgb) / 82%); color: var(--accent); background: linear-gradient(145deg, rgb(193 250 99 / 18%), rgb(7 20 33 / 86%)); box-shadow: inset 0 0 25px rgb(var(--accent-rgb) / 15%); backface-visibility: hidden; font: 700 13px "JetBrains Mono", Consolas, monospace; text-shadow: 0 0 14px rgb(var(--accent-rgb) / 55%); }
+    .cube-face svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 7px rgb(var(--accent-rgb) / 65%)); }
+    .cube-front { transform: translateZ(52px); }
+    .cube-back { transform: rotateY(180deg) translateZ(52px); }
+    .cube-right { transform: rotateY(90deg) translateZ(52px); }
+    .cube-left { transform: rotateY(-90deg) translateZ(52px); }
+    .cube-top { transform: rotateX(90deg) translateZ(52px); }
+    .cube-bottom { transform: rotateX(-90deg) translateZ(52px); }
+    .float-label { position: absolute; z-index: 5; padding: 8px 11px; border: 1px solid #ffffff1b; border-radius: 8px; color: #e7eef1; background: #0c1925e8; box-shadow: 0 14px 35px #0006; font-size: 9px; backdrop-filter: blur(10px); }
+    .float-label b { color: var(--accent); font-weight: 600; }
+    .label-one, .label-two, .label-three { display: grid; width: 45px; height: 45px; place-items: center; padding: 9px; border-color: rgb(var(--accent-rgb) / 58%); color: var(--accent); background: linear-gradient(145deg, #173044ed, #0b1c2aeb); box-shadow: 0 16px 30px #0008, inset 0 0 16px rgb(var(--accent-rgb) / 10%); transform-style: preserve-3d; }
+    .label-one svg, .label-two svg, .label-three svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .label-one { top: 33%; left: 4%; transform: translateZ(170px) rotateY(-12deg); }
+    .label-two { top: 65%; right: 3%; transform: translateZ(190px) rotateY(12deg); }
+    .label-three { bottom: 8%; left: 4%; transform: translateZ(140px) rotateX(8deg); }
+    .scene-caption { position: absolute; z-index: 6; right: 8%; bottom: 6%; color: #b5c6cf; font-size: 8px; letter-spacing: .18em; }
+    .flight-stage { display: grid; grid-template-columns: 39px 1fr; align-items: center; gap: 12px; max-width: 370px; margin-top: 29px; }
+    .flight-stage-number { color: var(--accent); font: 12px "JetBrains Mono", Consolas, monospace; }
+    .flight-stage-copy strong { display: block; color: #e7f0f3; font-size: 11px; font-weight: 600; }
+    .flight-stage-copy small { color: var(--muted); font-size: 9px; }
+    .flight-stage-line { grid-column: 2; height: 2px; overflow: hidden; background: rgb(132 217 179 / 20%); }
+    .flight-stage-line span { display: block; width: 33.333%; height: 100%; transform: scaleX(var(--stage-fill, 1)); transform-origin: left; background: linear-gradient(90deg, var(--warm), var(--accent)); transition: transform .35s ease; }
+    .scroll-cue { position: absolute; bottom: 22px; left: 50%; display: flex; align-items: center; gap: 9px; transform: translateX(-50%); color: var(--muted); font-size: 8px; letter-spacing: .15em; white-space: nowrap; }
+    .scroll-cue i { display: block; width: 14px; height: 22px; border: 1px solid #8da1ad; border-radius: 10px; }
+    .scroll-cue i::after { display: block; width: 2px; height: 5px; margin: 4px auto; border-radius: 2px; background: var(--accent); content: ""; animation: cue 1.35s ease-in-out infinite; }
+
+    .section { position: relative; padding: 104px 0; border-top: 1px solid rgb(198 218 231 / 8%); }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 13px 0 12px; font-size: clamp(34px, 5vw, 58px); line-height: 1.03; letter-spacing: -.065em; }
+    .section-heading h2 span { color: var(--accent); }
+    .section-heading p { max-width: 600px; margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 13px; }
+    .panel { border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgb(21 39 55 / 94%), rgb(12 25 37 / 98%)); box-shadow: 0 18px 48px #0003; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+    .panel:hover { transform: translateY(-3px); border-color: rgb(var(--accent-rgb) / 36%); box-shadow: 0 22px 48px #0004; }
+    .about-card { min-height: 220px; padding: clamp(22px, 4vw, 35px); }
+    .about-card p { max-width: 610px; color: var(--muted); font-size: 13px; }
+    .number { display: block; margin-bottom: 23px; color: var(--accent); font-size: 10px; letter-spacing: .17em; }
+    .about-card h3, .project-card h3 { margin-bottom: 10px; font-size: 20px; letter-spacing: -.04em; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 13px; }
+    .stat { padding: 18px; }
+    .stat strong { display: block; color: var(--accent); font-size: 25px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 9px; }
+    .journey { position: relative; display: grid; gap: 12px; }
+    .journey::before { position: absolute; top: 28px; bottom: 28px; left: 25px; width: 1px; background: linear-gradient(var(--accent), transparent); content: ""; }
+    .role { position: relative; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 15px; padding: 21px; }
+    .role-mark { position: relative; z-index: 1; display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid rgb(var(--accent-rgb) / 45%); border-radius: 50%; color: var(--accent); background: #101e2b; font-size: 10px; }
+    .role h3 { margin: 0 0 3px; font-size: 15px; }
+    .role p { margin: 0; color: var(--muted); font-size: 10px; }
+    .role-date { color: var(--accent); font-size: 8px; letter-spacing: .12em; white-space: nowrap; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .project-card { position: relative; min-height: 250px; overflow: hidden; padding: 22px; }
+    .project-card::after { position: absolute; right: -75px; bottom: -105px; width: 190px; height: 190px; border: 1px solid rgb(var(--accent-rgb) / 16%); border-radius: 50%; box-shadow: 0 0 0 18px rgb(var(--accent-rgb) / 3%), 0 0 0 38px rgb(var(--accent-rgb) / 2%); content: ""; }
+    .project-kind { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 37px; color: var(--accent); font-size: 8px; letter-spacing: .14em; }
+    .project-kind span:last-child { color: var(--muted); }
+    .project-card p { max-width: 300px; margin-bottom: 18px; color: var(--muted); font-size: 11px; }
+    .project-card a { color: var(--accent); font-size: 9px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 17px; }
+    .tag { padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; color: #b7c5cc; font-size: 8px; }
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: clamp(25px, 6vw, 50px); background: radial-gradient(ellipse at 92% 20%, rgb(var(--accent-rgb) / 13%), transparent 42%), linear-gradient(145deg, #162837, #101c28); }
+    .contact-panel h2 { margin: 10px 0; font-size: clamp(32px, 5vw, 52px); line-height: 1; letter-spacing: -.06em; }
+    .contact-panel h2 span { color: var(--accent); }
+    .contact-panel p { max-width: 520px; margin-bottom: 0; color: var(--muted); font-size: 12px; }
+    footer { padding: 23px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 15px; }
+    [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .65s ease, transform .75s var(--ease); }
+    [data-reveal].visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    @keyframes cue { to { transform: translateY(7px); opacity: 0; } }
+    @keyframes cube-turn { from { transform: rotateX(-22deg) rotateY(0deg) rotateZ(8deg); } to { transform: rotateX(338deg) rotateY(360deg) rotateZ(368deg); } }
+    @keyframes portrait-float {
+      0%, 100% { transform: translate(-50%, 0) translateZ(80px) rotateY(-8deg) rotateX(2deg); }
+      50% { transform: translate(-50%, -8px) translateZ(125px) rotateY(4deg) rotateX(-2deg); }
+    }
+
+    @media (max-width: 850px) {
+      .links { gap: 13px; }
+      .contact-link { display: none; }
+      .flight-grid { grid-template-columns: .9fr 1.1fr; gap: 20px; }
+      .scene { min-height: 430px; }
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card:last-child { grid-column: span 2; min-height: 210px; }
+    }
+    @media (max-width: 640px) {
+      :root { scroll-padding-top: 72px; }
+      .container { width: min(100% - 34px, 1160px); }
+      .nav { min-height: 66px; }
+      .flight-track { height: 245vh; }
+      .flight-sticky { top: 66px; height: calc(100svh - 66px); min-height: 0; align-content: start; padding: 18px 0 39px; }
+      .menu-toggle { display: block; }
+      .links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; padding: 9px 19px 17px; border-bottom: 1px solid var(--line); background: #09131ef5; }
+      .links.open { display: grid; }
+      .links a { padding: 8px 0; }
+      .header-right { gap: 8px; }
+      .palette-toggle { width: 39px; justify-content: center; padding: 0; }
+      .palette-toggle .palette-label, .palette-toggle .palette-arrow { display: none; }
+      .palette-panel { right: -49px; }
+      .flight-grid { grid-template-columns: 1fr; gap: 0; }
+      .flight-copy h1 { margin: 12px 0 10px; font-size: clamp(39px, 10.8vw, 58px); }
+      .flight-intro { max-width: 480px; margin-bottom: 12px; font-size: 11px; line-height: 1.45; }
+      .flight-copy .hero-actions { gap: 7px; margin-top: 12px; }
+      .flight-copy .button { min-height: 37px; padding: 8px 11px; font-size: 9px; }
+      .flight-copy .hero-meta { margin-top: 10px; font-size: 8px; }
+      .flight-stage { grid-template-columns: 29px 1fr; gap: 8px; margin-top: 12px; }
+      .flight-stage-copy strong { font-size: 9px; }
+      .flight-stage-copy small { font-size: 8px; }
+      .flight-stage-line { margin-top: 2px; }
+      .scene { min-height: clamp(290px, 43svh, 360px); margin-top: 2px; }
+      .scene-sky, .scene-world { inset: 0 2% 0; }
+      .portrait-card { top: 17%; left: 35%; width: 145px; }
+      .qa-cube-wrap { top: 51%; left: 84%; width: 78px; height: 78px; }
+      .cube-front { transform: translateZ(39px); }
+      .cube-back { transform: rotateY(180deg) translateZ(39px); }
+      .cube-right { transform: rotateY(90deg) translateZ(39px); }
+      .cube-left { transform: rotateY(-90deg) translateZ(39px); }
+      .cube-top { transform: rotateX(90deg) translateZ(39px); }
+      .cube-bottom { transform: rotateX(-90deg) translateZ(39px); }
+      .label-one { top: 32%; left: 2%; width: 38px; height: 38px; }
+      .label-two { top: 64%; right: 1%; width: 38px; height: 38px; }
+      .label-three { bottom: 7%; left: 2%; width: 38px; height: 38px; }
+      .scene-caption { right: 7%; bottom: 4%; font-size: 7px; }
+      .scroll-cue { bottom: 10px; font-size: 7px; }
+      .section { padding: 74px 0; }
+      .section-heading { margin-bottom: 26px; }
+      .about-grid, .work-grid { grid-template-columns: 1fr; }
+      .about-card { min-height: 0; }
+      .stats { gap: 7px; }
+      .stat { padding: 13px 10px; }
+      .stat strong { font-size: 21px; }
+      .stat span { font-size: 8px; }
+      .role { grid-template-columns: 43px 1fr; gap: 12px; padding: 15px; }
+      .role-mark { width: 42px; height: 42px; }
+      .journey::before { left: 21px; }
+      .role-date { grid-column: 2; margin-top: -6px; }
+      .project-card:last-child { grid-column: auto; min-height: 250px; }
+      .contact-panel { grid-template-columns: 1fr; gap: 20px; }
+      .contact-panel .button { justify-self: start; }
+      .footer-wrap { flex-direction: column; }
+      [data-reveal] { transform: translate3d(0, 16px, 0); transition-duration: .5s; }
+    }
+    @media (max-width: 640px) and (max-height: 740px) {
+      .flight-sticky { padding-top: 8px; padding-bottom: 30px; }
+      .flight-copy h1 { font-size: clamp(35px, 10vw, 50px); }
+      .flight-intro { font-size: 10px; }
+      .flight-copy .hero-meta { display: none; }
+      .scene { min-height: 270px; }
+      .portrait-card { width: 140px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+      .flight-track { height: auto; }
+      .flight-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 64px 0 86px; overflow: visible; }
+      .qa-cube { animation: none; transform: rotateX(-22deg) rotateY(-28deg); }
+      .portrait-card { animation: none; transform: translate(-50%, 0) translateZ(80px) rotateY(-8deg) rotateX(2deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Asif B.R. home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><span>ASIF B.R.<small>QUALITY ANALYST</small></span></a>
+      <nav class="links" id="primaryNav" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#experience">Journey</a><a href="#work">Selected work</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <div class="palette">
+          <button class="palette-toggle" id="paletteToggle" type="button" aria-expanded="false" aria-controls="palettePanel" aria-label="Choose portfolio accent color">
+            <span class="palette-dot" aria-hidden="true"></span><span class="palette-label">Color</span><span class="palette-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="palette-panel" id="palettePanel" hidden>
+            <p class="palette-title">Set the atmosphere</p>
+            <div class="swatches" role="group" aria-label="Portfolio color themes">
+              <button class="swatch" type="button" data-theme-choice="lime" aria-pressed="true"><i style="--swatch:#c1fa63"></i>Portfolio lime</button>
+              <button class="swatch" type="button" data-theme-choice="mint" aria-pressed="false"><i style="--swatch:#84d9b3"></i>Portfolio mint</button>
+              <button class="swatch" type="button" data-theme-choice="sky" aria-pressed="false"><i style="--swatch:#8bd3f4"></i>Open sky</button>
+              <button class="swatch" type="button" data-theme-choice="amber" aria-pressed="false"><i style="--swatch:#f5bd66"></i>Golden hour</button>
+            </div>
+          </div>
+        </div>
+        <a class="contact-link" href="#contact">Let's connect ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="flight-track" id="home">
+      <div class="flight-sticky">
+        <div class="container flight-grid">
+          <div class="flight-copy" data-reveal>
+            <span class="eyebrow">Senior quality analyst · India</span>
+            <h1>Quality, at every <span>altitude.</span></h1>
+            <p class="flight-intro">I'm Asif B.R. I help teams move forward with confidence through thoughtful QA across web, mobile, APIs, and live event platforms.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a><a class="button" href="#contact">Let's connect <span aria-hidden="true">↗</span></a></div>
+            <div class="hero-meta"><span class="live-dot" aria-hidden="true"></span>Open to opportunities · Thiruvananthapuram</div>
+            <div class="flight-stage" aria-live="polite">
+              <span class="flight-stage-number" id="flightStageNumber">01</span>
+              <span class="flight-stage-copy"><strong id="flightStageTitle">Map the terrain</strong><small id="flightStageDescription">Product, users, and risk areas.</small></span>
+              <span class="flight-stage-line" aria-hidden="true"><span id="flightStageFill"></span></span>
+            </div>
+          </div>
+          <div class="scene" aria-label="Three-dimensional layered QA scene. Scroll to move through the quality journey.">
+            <div class="scene-sky" aria-hidden="true"></div>
+            <div class="scene-world">
+              <span class="sun" aria-hidden="true"></span><span class="horizon-ring" aria-hidden="true"></span>
+              <span class="scene-cloud cloud-one" aria-hidden="true"></span><span class="scene-cloud cloud-two" aria-hidden="true"></span><span class="scene-cloud cloud-three" aria-hidden="true"></span>
+              <span class="ridge ridge-back" aria-hidden="true"></span><span class="ridge ridge-front" aria-hidden="true"></span>
+              <span class="orbit" aria-hidden="true"></span>
+              <div class="qa-cube-wrap" aria-hidden="true"><div class="qa-cube">
+                <span class="cube-face cube-front"><svg viewBox="0 0 48 48"><path d="M24 4 39 10v12c0 10-6 17-15 22C15 39 9 32 9 22V10l15-6Z"/><path d="m17 23 5 5 10-11"/></svg></span>
+                <span class="cube-face cube-back"><svg viewBox="0 0 48 48"><path d="m16 13-9 11 9 11m16-22 9 11-9 11M27 8l-7 32"/></svg></span>
+                <span class="cube-face cube-right"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="29" rx="3"/><path d="M6 17h36M12 13h.01M17 13h.01M14 25h10m-10 6h20"/></svg></span>
+                <span class="cube-face cube-left"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 10h6m-7 27h8"/></svg></span>
+                <span class="cube-face cube-top"><svg viewBox="0 0 48 48"><path d="m8 13 4 4 7-8m5 5h16M8 28l4 4 7-8m5 5h16"/></svg></span>
+                <span class="cube-face cube-bottom"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M16 21h10m-5-5v10"/></svg></span>
+              </div></div>
+              <span class="float-label label-one" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+              <span class="float-label label-two" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-12 0v2h6v-2"/></svg></span>
+              <span class="float-label label-three" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8m-8 4h5m-5 3 2 2 4-4"/></svg></span>
+              <span class="scene-caption">TEST · ANALYZE · IMPROVE</span>
+            </div>
+            <div class="portrait-card"><img src="assets/asif-profile-new.png" alt="Asif B.R., Senior Quality Analyst"></div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#about"><i aria-hidden="true"></i>SCROLL TO MOVE THROUGH THE JOURNEY</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-heading" data-reveal><span class="eyebrow">01 / The approach</span><h2>Quality is the way <span>forward.</span></h2><p>From early requirements through release day, I focus on the details that make digital experiences dependable—and easier to trust.</p></header>
+        <div class="about-grid">
+          <article class="panel about-card" data-reveal><span class="number">01 — THINK AHEAD</span><h3>Find risk before it finds users.</h3><p>Risk-based planning, exploratory testing, and clear scenarios make the unexpected easier to handle—before it reaches production.</p></article>
+          <article class="panel about-card" data-reveal><span class="number">02 — MOVE TOGETHER</span><h3>Turn findings into progress.</h3><p>Useful defect reports and collaborative feedback help product and engineering teams focus on what matters and ship with confidence.</p></article>
+        </div>
+        <div class="stats">
+          <div class="panel stat" data-reveal><strong>3+</strong><span>Years in quality assurance</span></div>
+          <div class="panel stat" data-reveal><strong>30+</strong><span>Projects across industries</span></div>
+          <div class="panel stat" data-reveal><strong>End-to-end</strong><span>QA ownership and delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section-heading" data-reveal><span class="eyebrow">02 / The journey</span><h2>Building confidence,<br><span>one release at a time.</span></h2><p>Experience across products where connected workflows, accurate data, and smooth user journeys all matter.</p></header>
+        <div class="journey">
+          <article class="panel role" data-reveal><span class="role-mark">QA</span><div><h3>Senior Quality Analyst · Veuz Concepts</h3><p>Leading QA for web and mobile applications, backend services, payments, and event technology.</p></div><span class="role-date">APR 2026 — NOW</span></article>
+          <article class="panel role" data-reveal><span class="role-mark">↗</span><div><h3>Quality Analyst · Srishti Innovative</h3><p>Quality initiatives across healthcare, education, HR, and business applications.</p></div><span class="role-date">2024 — 2026</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section-heading" data-reveal><span class="eyebrow">03 / Selected work</span><h2>Different products.<br><span>One quality bar.</span></h2><p>Selected examples from event technology, connected web platforms, and mobile experiences.</p></header>
+        <div class="work-grid">
+          <article class="panel project-card" data-reveal><div class="project-kind"><span>EVENT TECHNOLOGY</span><span>01 / 03</span></div><h3>GITEX GLOBAL</h3><p>QA across registration, ticketing, CRM, meetings, mobile apps, and event administration.</p><div class="tag-row"><span class="tag">Web + Mobile</span><span class="tag">Payments</span><span class="tag">Integration</span></div><a href="#contact">Explore the QA scope ↗</a></article>
+          <article class="panel project-card" data-reveal><div class="project-kind"><span>WEB &amp; BACKEND</span><span>02 / 03</span></div><h3>MBUZZ</h3><p>Responsive website and backend QA, including bilingual consistency and business workflows.</p><div class="tag-row"><span class="tag">Responsive</span><span class="tag">Bilingual</span><span class="tag">Regression</span></div><a href="#contact">Explore the QA scope ↗</a></article>
+          <article class="panel project-card" data-reveal><div class="project-kind"><span>MOBILE APPLICATIONS</span><span>03 / 03</span></div><h3>Talento</h3><p>Cross-platform talent management journeys for recruitment and interview scheduling.</p><div class="tag-row"><span class="tag">Android</span><span class="tag">API</span><span class="tag">End-to-end</span></div><a href="#contact">Explore the QA scope ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="panel contact-panel" data-reveal>
+          <div><span class="eyebrow">04 / Your next release</span><h2>Let's move forward <span>with confidence.</span></h2><p>Have a product that deserves thoughtful testing? Let's talk about how to make its next release more reliable.</p></div>
+          <a class="button button-primary" href="mailto:asifbr2000@gmail.com">Get in touch ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-wrap"><span>© 2026 ASIF B.R. · CINEMATIC PORTFOLIO CONCEPT</span><span>Motion with room to breathe.</span></div></footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const paletteToggle = document.getElementById("paletteToggle");
+      const palettePanel = document.getElementById("palettePanel");
+      const swatches = [...document.querySelectorAll("[data-theme-choice]")];
+      const menuToggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("primaryNav");
+      const progress = document.getElementById("scrollProgress");
+      const scene = document.querySelector(".scene");
+      const flightTrack = document.querySelector(".flight-track");
+      const flightSticky = document.querySelector(".flight-sticky");
+      const stageNumber = document.getElementById("flightStageNumber");
+      const stageTitle = document.getElementById("flightStageTitle");
+      const stageDescription = document.getElementById("flightStageDescription");
+      const stageFill = document.getElementById("flightStageFill");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const flightStages = [
+        { title: "Map the terrain", description: "Product, users, and risk areas." },
+        { title: "Trace every journey", description: "Web, mobile, API, and payment flows." },
+        { title: "Clear the path", description: "Verified releases, fewer surprises." }
+      ];
+      let activeStage = -1;
+
+      paletteToggle.addEventListener("click", () => {
+        const isOpen = paletteToggle.getAttribute("aria-expanded") === "true";
+        paletteToggle.setAttribute("aria-expanded", String(!isOpen));
+        palettePanel.hidden = isOpen;
+      });
+      swatches.forEach(button => button.addEventListener("click", () => {
+        const theme = button.dataset.themeChoice;
+        root.dataset.theme = theme;
+        swatches.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+        paletteToggle.setAttribute("aria-label", `Choose portfolio accent color. Current theme: ${button.textContent.trim()}`);
+      }));
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".palette")) {
+          palettePanel.hidden = true;
+          paletteToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.textContent = isOpen ? "☰" : "×";
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+        nav.classList.toggle("open", !isOpen);
+      });
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      }));
+
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        reveals.forEach(item => item.classList.add("visible"));
+      } else {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12 });
+        reveals.forEach(item => observer.observe(item));
+      }
+
+      let frameRequested = false;
+      const updateScene = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${maxScroll > 0 ? window.scrollY / maxScroll : 0})`;
+        const trackStart = flightTrack.getBoundingClientRect().top + window.scrollY;
+        const flightDistance = Math.max(1, flightTrack.offsetHeight - flightSticky.offsetHeight);
+        const flightProgress = reduceMotion.matches
+          ? 0
+          : Math.min(1, Math.max(0, (window.scrollY - trackStart) / flightDistance));
+
+        if (!reduceMotion.matches) {
+          scene.style.setProperty("--cloud-one-x", `${-flightProgress * 150}px`);
+          scene.style.setProperty("--cloud-one-y", `${-flightProgress * 85}px`);
+          scene.style.setProperty("--cloud-two-x", `${flightProgress * 185}px`);
+          scene.style.setProperty("--cloud-two-y", `${-flightProgress * 125}px`);
+          scene.style.setProperty("--cloud-three-x", `${-flightProgress * 65}px`);
+          scene.style.setProperty("--cloud-three-y", `${-flightProgress * 150}px`);
+          scene.style.setProperty("--ridge-back-shift", `${-flightProgress * 95}px`);
+          scene.style.setProperty("--ridge-shift", `${flightProgress * 115}px`);
+          scene.style.setProperty("--ridge-depth", `${flightProgress * 70}px`);
+          scene.style.setProperty("--cube-x", `${flightProgress * 32}px`);
+          scene.style.setProperty("--cube-y", `${-flightProgress * 80}px`);
+          scene.style.setProperty("--cube-z", `${150 + flightProgress * 90}px`);
+          scene.style.setProperty("--scene-x", `${(0.5 - flightProgress) * 7}deg`);
+          scene.style.setProperty("--scene-y", `${(flightProgress - 0.5) * 12}deg`);
+        }
+
+        const nextStage = Math.min(flightStages.length - 1, Math.floor(flightProgress * flightStages.length));
+        if (nextStage !== activeStage) {
+          activeStage = nextStage;
+          stageNumber.textContent = String(nextStage + 1).padStart(2, "0");
+          stageTitle.textContent = flightStages[nextStage].title;
+          stageDescription.textContent = flightStages[nextStage].description;
+          stageFill.parentElement.style.setProperty("--stage-fill", String(nextStage + 1));
+        }
+        frameRequested = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (frameRequested) return;
+        frameRequested = true;
+        window.requestAnimationFrame(updateScene);
+      }, { passive: true });
+      window.addEventListener("resize", updateScene);
+      updateScene();
+    })();
+  </script>
+</body>
+</html>
