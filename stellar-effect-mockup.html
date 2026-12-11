@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a13">
+  <title>Stellar Motion Mockup — Asif B.R.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --space: #050a13;
+      --text: #f2f5f4;
+      --muted: #9aaeba;
+      --accent: #c1fa63;
+      --accent-cool: #84d9b3;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --sans: "Inter Tight", Inter, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-width: 320px; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 74% 44%, rgb(28 59 83 / 20%), transparent 48%),
+        radial-gradient(ellipse at 25% 80%, rgb(31 77 91 / 13%), transparent 43%),
+        linear-gradient(145deg, #03060d, #07111d 55%, #030811);
+      font-family: var(--sans);
+    }
+
+    .scene { position: fixed; inset: 0; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at center, transparent 15%, rgb(0 0 0 / 30%) 100%); }
+    .nebula {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse at 20% 27%, rgb(88 126 152 / 11%), transparent 27%),
+        radial-gradient(ellipse at 64% 52%, rgb(69 99 133 / 13%), transparent 32%),
+        radial-gradient(ellipse at 80% 79%, rgb(46 108 118 / 10%), transparent 30%);
+      filter: blur(40px);
+      animation: nebula-breathe 18s ease-in-out infinite alternate;
+    }
+    .starfield, .starfield::before, .starfield::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .starfield {
+      opacity: .8;
+      background-image:
+        radial-gradient(circle at 5% 13%, #fff 0 1px, transparent 1.6px),
+        radial-gradient(circle at 11% 61%, rgb(210 235 255 / 90%) 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 17% 36%, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 22% 78%, rgb(214 232 255 / 86%) 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 28% 17%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 34% 52%, rgb(220 238 255 / 90%) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 40% 88%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 46% 28%, rgb(202 223 249 / 88%) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 52% 70%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 58% 10%, rgb(215 235 255 / 85%) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 64% 43%, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 70% 91%, rgb(215 236 255 / 82%) 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 76% 21%, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 82% 61%, rgb(211 233 255 / 88%) 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 88% 35%, #fff 0 1px, transparent 1.7px),
+        radial-gradient(circle at 95% 78%, rgb(218 236 255 / 82%) 0 .8px, transparent 1.5px);
+      animation: star-twinkle 7s ease-in-out infinite alternate;
+    }
+    .starfield::before {
+      content: "";
+      opacity: .58;
+      background-image:
+        radial-gradient(circle at 8% 84%, #fff 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 14% 25%, rgb(220 237 255 / 88%) 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 25% 49%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 31% 91%, rgb(202 228 255 / 82%) 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 37% 9%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 43% 72%, rgb(224 239 255 / 88%) 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 55% 37%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 61% 83%, rgb(213 230 255 / 84%) 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 68% 16%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 73% 56%, rgb(215 236 255 / 86%) 0 .7px, transparent 1.4px),
+        radial-gradient(circle at 84% 8%, #fff 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 91% 48%, rgb(220 238 255 / 85%) 0 .7px, transparent 1.4px);
+      animation: star-twinkle 5.2s ease-in-out -2s infinite alternate-reverse;
+    }
+    .starfield::after {
+      content: "";
+      opacity: .38;
+      background-image:
+        radial-gradient(circle at 3% 42%, #fff 0 1.2px, transparent 2px),
+        radial-gradient(circle at 19% 93%, #fff 0 1.1px, transparent 1.9px),
+        radial-gradient(circle at 33% 29%, rgb(215 237 255 / 96%) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 49% 4%, #fff 0 1.1px, transparent 1.9px),
+        radial-gradient(circle at 66% 64%, #fff 0 1.2px, transparent 2px),
+        radial-gradient(circle at 79% 88%, rgb(220 240 255 / 92%) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 93% 24%, #fff 0 1.1px, transparent 1.9px);
+      animation: star-twinkle 8.5s ease-in-out -4s infinite alternate;
+    }
+    .star-dust {
+      position: absolute;
+      inset: 0;
+      opacity: .36;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 21% 32%, rgb(240 247 255 / 78%) 0 .65px, transparent 1.35px),
+        radial-gradient(circle at 76% 24%, rgb(214 232 255 / 70%) 0 .55px, transparent 1.25px);
+      background-size: 183px 147px, 257px 211px;
+      background-position: 17px 9px, 53px 37px;
+      animation: star-twinkle 9s ease-in-out -5s infinite alternate;
+    }
+
+    .meteor {
+      position: absolute;
+      top: var(--top);
+      left: var(--left);
+      width: var(--length);
+      height: 2px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, rgb(174 205 234 / 13%) 25%, rgb(215 233 255 / 64%) 84%, #fff);
+      box-shadow: 0 0 8px rgb(202 228 255 / 55%), 0 0 22px rgb(166 211 255 / 30%);
+      filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
+      opacity: 0;
+      transform-origin: right center;
+      animation: meteor-fall var(--duration) linear var(--delay) infinite;
+    }
+    .meteor::after {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 7px 2px rgb(224 240 255 / 86%), 0 0 16px 5px rgb(156 205 255 / 35%);
+      content: "";
+    }
+    .meteor-one { --top: 12%; --left: 5%; --length: 152px; --duration: 7.6s; --delay: -2.4s; --angle: 25deg; }
+    .meteor-two { --top: 6%; --left: 48%; --length: 120px; --duration: 8.8s; --delay: -6.8s; --angle: 27deg; }
+    .meteor-three { --top: 29%; --left: 71%; --length: 174px; --duration: 9.4s; --delay: -4.1s; --angle: 23deg; }
+    .meteor-four { --top: 46%; --left: 16%; --length: 132px; --duration: 7.9s; --delay: -1s; --angle: 28deg; }
+    .meteor-five { --top: 53%; --left: 57%; --length: 164px; --duration: 10.2s; --delay: -8.7s; --angle: 24deg; }
+    .meteor-six { --top: 77%; --left: 35%; --length: 138px; --duration: 8.4s; --delay: -3.2s; --angle: 26deg; }
+    .meteor-seven { --top: 68%; --left: 83%; --length: 110px; --duration: 9.8s; --delay: -5.7s; --angle: 22deg; }
+
+    .frame-label {
+      position: absolute;
+      z-index: 2;
+      top: clamp(24px, 5vh, 48px);
+      left: clamp(22px, 5vw, 72px);
+      color: #a7bac8;
+      font: 10px var(--mono);
+      letter-spacing: .16em;
+    }
+    .frame-label strong { display: block; margin-top: 8px; color: rgb(236 244 249 / 82%); font-size: 11px; font-weight: 500; }
+    .frame-note {
+      position: absolute;
+      z-index: 2;
+      bottom: clamp(24px, 5vh, 48px);
+      left: clamp(22px, 5vw, 72px);
+      max-width: 560px;
+      pointer-events: none;
+    }
+    .frame-note span { color: var(--accent-cool); font: 10px var(--mono); letter-spacing: .15em; }
+    .frame-note h1 { margin: 10px 0 0; color: #f3f5f3; font-size: clamp(28px, 4vw, 46px); font-weight: 600; letter-spacing: -.055em; line-height: 1.05; }
+    .frame-note p { max-width: 420px; margin: 11px 0 0; color: #9aabba; font-size: 14px; line-height: 1.6; }
+    .motion-toggle {
+      position: absolute;
+      z-index: 3;
+      right: clamp(22px, 5vw, 72px);
+      bottom: clamp(24px, 5vh, 48px);
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgb(193 250 99 / 34%);
+      border-radius: 999px;
+      color: #d7e3e8;
+      background: rgb(5 10 19 / 55%);
+      font: 10px var(--mono);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .motion-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .motion-toggle i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
+    .scene.is-paused *, .scene.is-paused *::before, .scene.is-paused *::after { animation-play-state: paused !important; }
+    @keyframes meteor-fall {
+      0% { opacity: 0; transform: translate3d(-16vw, -16vh, 0) rotate(var(--angle)) scaleX(.38); }
+      8% { opacity: .94; }
+      30% { opacity: .72; }
+      48% { opacity: .3; }
+      59%, 100% { opacity: 0; transform: translate3d(78vw, 74vh, 0) rotate(var(--angle)) scaleX(1); }
+    }
+    @keyframes star-twinkle { from { opacity: .42; } to { opacity: 1; } }
+    @keyframes nebula-breathe { from { transform: scale(1) translate3d(-1%, 0, 0); } to { transform: scale(1.08) translate3d(1%, -1%, 0); } }
+    @media (max-width: 620px) {
+      .frame-note { right: 20px; bottom: 82px; }
+      .frame-note h1 { max-width: 400px; }
+      .frame-note p { font-size: 13px; }
+      .motion-toggle { right: 20px; bottom: 22px; }
+      .meteor-one { --top: 12%; --left: 3%; }
+      .meteor-two { --top: 23%; --left: 49%; }
+      .meteor-three { --top: 34%; --left: 68%; }
+      .meteor-four { --top: 44%; --left: 6%; }
+      .meteor-five { --top: 56%; --left: 50%; }
+      .meteor-six { --top: 69%; --left: 22%; }
+      .meteor-seven { --top: 78%; --left: 74%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+      .meteor { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="star-dust" aria-hidden="true"></div>
+    <i class="meteor meteor-one" aria-hidden="true"></i>
+    <i class="meteor meteor-two" aria-hidden="true"></i>
+    <i class="meteor meteor-three" aria-hidden="true"></i>
+    <i class="meteor meteor-four" aria-hidden="true"></i>
+    <i class="meteor meteor-five" aria-hidden="true"></i>
+    <i class="meteor meteor-six" aria-hidden="true"></i>
+    <i class="meteor meteor-seven" aria-hidden="true"></i>
+    <div class="frame-label">MOTION STUDY<strong>STELLAR FIELD / 01</strong></div>
+    <div class="frame-note">
+      <span>QUALITY ASSURANCE PORTFOLIO</span>
+      <h1>A little wonder<br>in the dark.</h1>
+      <p>A quiet star field, soft cosmic haze, and bright meteors crossing the night sky.</p>
+    </div>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause motion</span></button>
+  </main>
+  <script>
+    const scene = document.getElementById('scene');
+    const motionToggle = document.getElementById('motionToggle');
+    const motionLabel = motionToggle.querySelector('span');
+
+    motionToggle.addEventListener('click', () => {
+      const isPaused = scene.classList.toggle('is-paused');
+      motionToggle.setAttribute('aria-pressed', String(isPaused));
+      motionLabel.textContent = isPaused ? 'Resume motion' : 'Pause motion';
+    });
+  </script>
+</body>
+</html>

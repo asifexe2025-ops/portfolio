@@ -44,6 +44,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
   margin: 0;
+  isolation: isolate;
   color: var(--foreground);
   background:
     radial-gradient(ellipse at 75% 4%, rgb(68 129 167 / 13%), transparent 34rem),
@@ -62,6 +63,89 @@ body::before {
   pointer-events: none;
 }
 .ambient-effects { position: fixed; z-index: -1; inset: 0; overflow: hidden; perspective: 1100px; pointer-events: none; }
+.ambient-nebula {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 20% 27%, rgb(88 126 152 / 11%), transparent 27%),
+    radial-gradient(ellipse at 64% 52%, rgb(69 99 133 / 13%), transparent 32%),
+    radial-gradient(ellipse at 80% 79%, rgb(46 108 118 / 10%), transparent 30%);
+  filter: blur(40px);
+  opacity: .48;
+  animation: ambient-nebula-drift 36s ease-in-out infinite alternate;
+}
+.ambient-starfield {
+  position: absolute;
+  inset: 0;
+  opacity: .66;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 5% 13%, rgb(255 255 255 / 90%) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 17% 36%, rgb(220 238 255 / 85%) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 28% 17%, rgb(255 255 255 / 90%) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 40% 88%, rgb(220 238 255 / 82%) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 52% 70%, rgb(255 255 255 / 86%) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 64% 43%, rgb(255 255 255 / 92%) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 76% 21%, rgb(220 238 255 / 88%) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 35%, rgb(255 255 255 / 90%) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 95% 78%, rgb(220 238 255 / 82%) 0 .8px, transparent 1.5px);
+}
+.ambient-starfield::before, .ambient-starfield::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.ambient-starfield::before {
+  opacity: .42;
+  background-image:
+    radial-gradient(circle at 21% 32%, rgb(240 247 255 / 78%) 0 .65px, transparent 1.35px),
+    radial-gradient(circle at 76% 24%, rgb(214 232 255 / 70%) 0 .55px, transparent 1.25px);
+  background-size: 183px 147px, 257px 211px;
+  background-position: 17px 9px, 53px 37px;
+  animation: ambient-star-twinkle 9s ease-in-out -5s infinite alternate;
+}
+.ambient-starfield::after {
+  opacity: .48;
+  background-image:
+    radial-gradient(circle at 13% 48%, rgb(255 255 255 / 92%) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 43% 16%, rgb(222 239 255 / 85%) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 66% 64%, rgb(255 255 255 / 90%) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 91% 48%, rgb(220 238 255 / 84%) 0 1px, transparent 1.8px);
+  animation: ambient-star-twinkle 6.5s ease-in-out -2s infinite alternate-reverse;
+}
+.ambient-meteor {
+  position: absolute;
+  top: var(--meteor-top);
+  left: var(--meteor-left);
+  width: var(--meteor-length);
+  height: 2px;
+  transform-origin: right center;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgb(174 205 234 / 13%) 25%, rgb(215 233 255 / 64%) 84%, #fff);
+  box-shadow: 0 0 8px rgb(var(--primary-rgb) / 45%), 0 0 22px rgb(var(--secondary-rgb) / 30%);
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 70%));
+  opacity: 0;
+  animation: ambient-meteor-fall var(--meteor-duration) linear var(--meteor-delay) infinite;
+}
+.ambient-meteor::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px 2px rgb(224 240 255 / 86%), 0 0 16px 5px rgb(156 205 255 / 35%);
+  content: '';
+}
+.ambient-meteor-one { --meteor-top: 12%; --meteor-left: 5%; --meteor-length: 152px; --meteor-duration: 7.6s; --meteor-delay: -2.4s; --meteor-angle: 25deg; }
+.ambient-meteor-two { --meteor-top: 6%; --meteor-left: 48%; --meteor-length: 120px; --meteor-duration: 8.8s; --meteor-delay: -6.8s; --meteor-angle: 27deg; }
+.ambient-meteor-three { --meteor-top: 29%; --meteor-left: 71%; --meteor-length: 174px; --meteor-duration: 9.4s; --meteor-delay: -4.1s; --meteor-angle: 23deg; }
+.ambient-meteor-four { --meteor-top: 46%; --meteor-left: 16%; --meteor-length: 132px; --meteor-duration: 7.9s; --meteor-delay: -1s; --meteor-angle: 28deg; }
+.ambient-meteor-five { --meteor-top: 53%; --meteor-left: 57%; --meteor-length: 164px; --meteor-duration: 10.2s; --meteor-delay: -8.7s; --meteor-angle: 24deg; }
+.ambient-meteor-six { --meteor-top: 77%; --meteor-left: 35%; --meteor-length: 138px; --meteor-duration: 8.4s; --meteor-delay: -3.2s; --meteor-angle: 26deg; }
+.ambient-meteor-seven { --meteor-top: 68%; --meteor-left: 83%; --meteor-length: 110px; --meteor-duration: 9.8s; --meteor-delay: -5.7s; --meteor-angle: 22deg; }
 .ambient-glow {
   position: absolute;
   inset: 0;
@@ -985,6 +1069,8 @@ body.project-detail-active .site-footer { display: none; }
   .reveal { opacity: 1; transform: none; }
   .skill-card { opacity: 1; }
   .ambient-cube, .ambient-orb { animation: none !important; }
+  .ambient-nebula, .ambient-starfield::before, .ambient-starfield::after, .ambient-meteor { animation: none !important; }
+  .ambient-meteor { opacity: 0; }
   .glass-card.tilt-enabled.is-tilting { transform: none !important; }
   .profile-card { animation: none !important; transform: perspective(1200px) rotateY(-7deg) rotateX(2deg) translateY(-4px) !important; }
   .profile-card::before { animation: none !important; opacity: 0; }
@@ -1033,3 +1119,12 @@ body.project-detail-active .site-footer { display: none; }
   50% { transform: rotateX(12deg) rotateY(180deg) translateY(-12px); }
   100% { transform: rotateX(-20deg) rotateY(360deg) translateY(0); }
 }
+@keyframes ambient-meteor-fall {
+  0% { opacity: 0; transform: translate3d(-16vw, -16vh, 0) rotate(var(--meteor-angle)) scaleX(.38); }
+  8% { opacity: .82; }
+  30% { opacity: .62; }
+  48% { opacity: .24; }
+  59%, 100% { opacity: 0; transform: translate3d(78vw, 74vh, 0) rotate(var(--meteor-angle)) scaleX(1); }
+}
+@keyframes ambient-star-twinkle { from { opacity: .25; } to { opacity: .72; } }
+@keyframes ambient-nebula-drift { from { transform: scale(1) translate3d(-1%, 0, 0); } to { transform: scale(1.08) translate3d(1%, -1%, 0); } }
