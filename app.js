@@ -271,59 +271,118 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const contactForm = document.getElementById('contactForm');
-const submitButton = document.getElementById('submitButton');
-const formStatus = document.getElementById('formStatus');
+const backToTopButton = document.getElementById('backToTop');
+const updateBackToTopVisibility = () => {
+  backToTopButton.classList.toggle('is-visible', window.scrollY > 300);
+};
+
+window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+updateBackToTopVisibility();
+backToTopButton.addEventListener('click', () => {
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  window.scrollTo({ top: 0, behavior });
+});
+
+const contactModal = document.getElementById('contactModal');
+const contactModalOpeners = [...document.querySelectorAll('[data-open-contact-modal]')];
+const closeContactModal = document.getElementById('closeContactModal');
+let lastContactModalOpener;
+
+contactModalOpeners.forEach(opener => opener.addEventListener('click', () => {
+  lastContactModalOpener = opener;
+  contactModal.showModal();
+}));
+closeContactModal.addEventListener('click', () => contactModal.close());
+contactModal.addEventListener('click', event => {
+  if (event.target === contactModal) contactModal.close();
+});
+contactModal.addEventListener('close', () => {
+  if (lastContactModalOpener) lastContactModalOpener.focus();
+});
+
 let emailJsInitialized = false;
+let emailJsPromise = null;
 
-contactForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  submitButton.disabled = true;
-  submitButton.textContent = 'Sending...';
-  formStatus.textContent = '';
+function loadEmailJs() {
+  if (window.emailjs) return Promise.resolve(window.emailjs);
+  if (emailJsPromise) return emailJsPromise;
 
-  const formData = new FormData(contactForm);
-  const payload = {
-    from_name: formData.get('name'),
-    from_email: formData.get('email'),
-    subject: formData.get('subject'),
-    message: formData.get('message'),
-    to_name: 'Asif',
-    to_email: 'asifbr2000@gmail.com',
-    reply_to: formData.get('email')
-  };
+  emailJsPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    script.async = true;
+    script.onload = () => {
+      if (!window.emailjs) {
+        emailJsPromise = null;
+        reject(new Error('EmailJS browser library unavailable'));
+        return;
+      }
+      resolve(window.emailjs);
+    };
+    script.onerror = () => {
+      emailJsPromise = null;
+      reject(new Error('EmailJS browser library failed to load'));
+    };
+    document.head.appendChild(script);
+  });
 
-  try {
-    if (!window.emailjs) throw new Error('EmailJS browser library unavailable');
-    if (!emailJsInitialized) {
-      window.emailjs.init({ publicKey: 'VhQVnAvHfdfJX0OWm' });
-      emailJsInitialized = true;
+  return emailJsPromise;
+}
+
+document.querySelectorAll('[data-contact-form]').forEach(contactForm => {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const formStatus = contactForm.querySelector('[data-form-status]');
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    formStatus.textContent = '';
+    formStatus.style.color = '';
+
+    const formData = new FormData(contactForm);
+    const payload = {
+      from_name: formData.get('name'),
+      from_email: formData.get('email'),
+      subject: formData.get('subject'),
+      message: formData.get('message'),
+      to_name: 'Asif',
+      to_email: 'asifbr2000@gmail.com',
+      reply_to: formData.get('email')
+    };
+
+    try {
+      const emailjs = await loadEmailJs();
+      if (!emailJsInitialized) {
+        emailjs.init({ publicKey: 'VhQVnAvHfdfJX0OWm' });
+        emailJsInitialized = true;
+      }
+      await emailjs.send('service_9j92j0t', 'template_2zchbti', payload);
+      formStatus.textContent = 'Message sent successfully!';
+      formStatus.style.color = '#4ade80';
+      contactForm.reset();
+    } catch (error) {
+      console.error('Contact form could not send automatically:', error);
+      const errorMessage = error && (error.text || error.message);
+      const mailSubject = encodeURIComponent(payload.subject);
+      const mailBody = encodeURIComponent(
+        `Name: ${payload.from_name}\nEmail: ${payload.from_email}\n\n${payload.message}`
+      );
+      const mailto = `mailto:asifbr2000@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
+      formStatus.textContent = errorMessage
+        ? `Automatic sending failed: ${errorMessage}. `
+        : 'Automatic sending failed. ';
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = mailto;
+      fallbackLink.textContent = 'Open your email app to send this message.';
+      formStatus.appendChild(fallbackLink);
+      formStatus.style.color = '#fb7185';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send Message ✉';
     }
-    await window.emailjs.send('service_9j92j0t', 'template_2zchbti', payload);
-    formStatus.textContent = 'Message sent successfully!';
-    formStatus.style.color = '#4ade80';
-    contactForm.reset();
-  } catch (error) {
-    console.error('Contact form could not send automatically:', error);
-    const errorMessage = error && (error.text || error.message);
-    const mailSubject = encodeURIComponent(payload.subject);
-    const mailBody = encodeURIComponent(
-      `Name: ${payload.from_name}\nEmail: ${payload.from_email}\n\n${payload.message}`
-    );
-    const mailto = `mailto:asifbr2000@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-
-    formStatus.textContent = errorMessage
-      ? `Automatic sending failed: ${errorMessage}. `
-      : 'Automatic sending failed. ';
-    const fallbackLink = document.createElement('a');
-    fallbackLink.href = mailto;
-    fallbackLink.textContent = 'Open your email app to send this message.';
-    formStatus.appendChild(fallbackLink);
-    formStatus.style.color = '#fb7185';
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = 'Send Message ✉';
-  }
+  });
 });
 
 const skillGraph = document.getElementById('skillGraph');
