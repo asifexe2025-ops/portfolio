@@ -746,6 +746,22 @@ a { color: inherit; text-decoration: none; }
 .skills-graph-core::before { position: absolute; inset: -9px; border: 1px solid rgb(var(--primary-rgb) / 28%); border-radius: inherit; content: ''; animation: graph-core-pulse 3s ease-in-out infinite; }
 .skills-graph-core strong { font: 600 29px var(--mono); line-height: 1.2; }
 .skills-graph-core span { color: var(--muted-foreground); font: 8px var(--mono); white-space: nowrap; }
+.bug-radar { display: block; overflow: hidden; border-radius: 50%; background: radial-gradient(circle, rgb(var(--primary-rgb) / 10%) 0 18%, rgb(7 20 33 / 96%) 19% 100%); }
+.bug-radar-rings,
+.bug-radar-crosshair,
+.bug-radar-sweep { position: absolute; inset: 0; border-radius: 50%; }
+.bug-radar-rings { border: 1px solid rgb(var(--primary-rgb) / 30%); box-shadow: inset 0 0 0 18px rgb(7 20 33 / 35%), inset 0 0 0 19px rgb(var(--primary-rgb) / 12%), inset 0 0 0 35px rgb(7 20 33 / 35%), inset 0 0 0 36px rgb(var(--primary-rgb) / 10%); }
+.bug-radar-rings::before,
+.bug-radar-rings::after { position: absolute; content: ''; background: rgb(var(--primary-rgb) / 18%); }
+.bug-radar-rings::before { top: 50%; left: 8%; width: 84%; height: 1px; }
+.bug-radar-rings::after { top: 8%; left: 50%; width: 1px; height: 84%; }
+.bug-radar-sweep { background: conic-gradient(from 0deg, transparent 0deg 300deg, rgb(var(--primary-rgb) / 55%) 345deg, rgb(var(--primary-rgb) / 8%) 360deg); filter: drop-shadow(0 0 5px rgb(var(--primary-rgb) / 45%)); animation: bug-radar-sweep 3.2s linear infinite; }
+.bug-radar-crosshair { inset: 50% auto auto 50%; width: 5px; height: 5px; transform: translate(-50%, -50%); border: 1px solid var(--primary); border-radius: 50%; background: var(--primary); box-shadow: 0 0 9px rgb(var(--primary-rgb) / 80%); }
+.radar-bug { position: absolute; z-index: 2; display: grid; width: 16px; height: 16px; place-items: center; color: var(--primary); opacity: 0; filter: drop-shadow(0 0 5px rgb(var(--primary-rgb) / 85%)); }
+.radar-bug svg { width: 100%; height: 100%; fill: rgb(var(--primary-rgb) / 12%); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.radar-bug-one { top: 25%; right: 28%; animation: radar-bug-blip 3.2s 0.15s infinite; }
+.radar-bug-two { bottom: 25%; left: 25%; animation: radar-bug-blip 3.2s 1.25s infinite; }
+.radar-bug-three { top: 46%; right: 18%; animation: radar-bug-blip 3.2s 2.25s infinite; }
 .skills-graph-status { min-height: 38px; margin: 0; padding: 10px 20px; border-top: 1px solid var(--border); color: var(--muted-foreground); font: 10px var(--mono); }
 .skills-graph-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 14px 20px 19px; border-top: 1px solid var(--border); list-style: none; }
 .skills-graph-index li { padding: 0; }
@@ -814,7 +830,6 @@ a { color: inherit; text-decoration: none; }
 .project-card h3 { margin: 14px 0 5px; font-size: 19px; }
 .project-card p { min-height: 64px; margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.65; }
 .project-card h4 { margin: 14px 0 8px; color: var(--muted-foreground); font: 11px var(--mono); }
-.project-card .learn { display: inline-flex; align-self: flex-start; margin-top: auto; padding-top: 14px; color: var(--primary); font: 11px var(--mono); }
 #experience .experience-card .badge { font-size: 14px; }
 #experience .experience-card h3 { font-size: 24px; }
 #experience .experience-card > div:first-child::after { font-size: 12px; }
@@ -829,7 +844,6 @@ a { color: inherit; text-decoration: none; }
 #portfolio .project-card h3 { font-size: 21px; }
 #portfolio .project-card p { font-size: 16px; line-height: 1.7; }
 #portfolio .project-card h4 { font-size: 14px; }
-#portfolio .project-card .learn { font-size: 14px; }
 #portfolio .tag { font-size: 13px; }
 #portfolio .portfolio-summary > p { font-size: 16px; }
 #portfolio .portfolio-stats span { font-size: 13px; }
@@ -993,6 +1007,7 @@ body.project-detail-active .site-footer { display: none; }
 .footer-social { display: flex; justify-content: center; gap: 8px; }
 .footer-social a { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--border); border-radius: 6px; color: var(--muted-foreground); background: var(--surface); font: 13px var(--mono); transition: color .2s ease, border-color .2s ease; }
 .footer-social a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.footer-social .linkedin-social svg { fill: currentColor; stroke: none; }
 .footer-social a:hover { border-color: var(--primary); color: var(--primary); }
 .footer-right { color: var(--muted-foreground); font: 11px/1.8 var(--mono); text-align: right; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 24px; color: var(--muted-foreground); font: 11px var(--mono); }
@@ -1137,7 +1152,6 @@ body.project-detail-active .site-footer { display: none; }
   #portfolio .portfolio-grid { grid-template-columns: 1fr; gap: 12px; }
   #portfolio .project-card { padding: 18px; }
   #portfolio .project-card p { min-height: 0; }
-  #portfolio .project-card .learn { min-height: 44px; align-items: center; }
   #skills .skill-grid { grid-template-columns: 1fr; }
   #experience .check-list { grid-template-columns: 1fr; }
   .footer-social a { width: 44px; height: 44px; }
@@ -1170,9 +1184,18 @@ body.project-detail-active .site-footer { display: none; }
   .glass-card.tilt-enabled.is-tilting { transform: none !important; }
   .profile-card { animation: none !important; transform: perspective(1200px) rotateY(-7deg) rotateX(2deg) translateY(-4px) !important; }
   .profile-card::before { animation: none !important; opacity: 0; }
+  .bug-radar-sweep, .radar-bug, .skills-graph-core::before { animation: none !important; }
+  .radar-bug { opacity: .85; }
 }
 @keyframes live-pulse { 50% { opacity: .35; box-shadow: 0 0 2px var(--primary); } }
 @keyframes graph-core-pulse { 50% { transform: scale(1.09); opacity: .4; } }
+@keyframes bug-radar-sweep { to { transform: rotate(360deg); } }
+@keyframes radar-bug-blip {
+  0%, 14%, 100% { opacity: 0; transform: scale(.55); }
+  20%, 38% { opacity: 1; transform: scale(1); }
+  48%, 62% { opacity: .25; transform: scale(.82); }
+  70% { opacity: 0; transform: scale(.55); }
+}
 @keyframes skill-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes profile-badge-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
